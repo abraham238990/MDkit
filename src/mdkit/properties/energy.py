@@ -10,9 +10,17 @@ def kinetic_energy(system) -> float:
     return 0.5 * float(np.sum(system.masses[:, None] * system.velocities**2))
 
 
-def temperature(system) -> float:
-    """T = 2K / (N_f k_B)."""
-    return 2.0 * kinetic_energy(system) / system.degrees_of_freedom
+def temperature(system, degrees_of_freedom: int | None = None) -> float:
+    """Return kinetic temperature in reduced units (``k_B = 1``).
+
+    By default, the system's configured degrees of freedom are used. A
+    simulation engine may supply an override when its ensemble has a different
+    momentum constraint. For unconstrained Langevin dynamics this is ``N * dim``.
+    """
+    dof = system.degrees_of_freedom if degrees_of_freedom is None else degrees_of_freedom
+    if not isinstance(dof, (int, np.integer)) or dof <= 0:
+        raise ValueError("degrees_of_freedom must be a positive integer")
+    return 2.0 * kinetic_energy(system) / dof
 
 
 def total_momentum(system) -> np.ndarray:

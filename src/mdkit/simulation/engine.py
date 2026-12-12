@@ -1,4 +1,4 @@
-"""Simulation engine: coordinates system, potential and integrator (NVE)."""
+"""Simulation engine coordinating systems, potentials and NVE/NVT integrators."""
 
 from __future__ import annotations
 
@@ -37,10 +37,11 @@ class SimulationResult:
 
 
 class SimulationEngine:
-    """Runs a microcanonical (NVE) simulation.
+    """Run a simulation using the ensemble associated with its integrator.
 
-    The engine only coordinates: it knows nothing about the functional form
-    of the potential or the details of the integrator.
+    Deterministic integrators default to NVE. Integrators can declare another
+    ensemble and provide the appropriate degrees of freedom for temperature
+    reporting, keeping thermostat details outside the engine.
     """
 
     def __init__(
@@ -53,6 +54,7 @@ class SimulationEngine:
         self.system = system
         self.potential = potential
         self.integrator = integrator or VelocityVerlet()
+        self.ensemble = getattr(self.integrator, "ensemble", "NVE")
         self.dt = float(dt)
         self.integrator.validate_timestep(self.dt)
         self.time = 0.0
@@ -60,11 +62,12 @@ class SimulationEngine:
 
     def _sample(self):
         s = self.system
+        dof = self.integrator.temperature_degrees_of_freedom(s)
         return (
             self.time,
             props.kinetic_energy(s),
             self._state.energy,
-            props.temperature(s),
+            props.temperature(s, degrees_of_freedom=dof),
             props.pressure(s, self._state.virial),
             props.total_momentum(s),
         )
@@ -94,6 +97,26 @@ class SimulationEngine:
                 frames.append(self.system.positions.copy())
 
         t, k, u, temp, p, mom = (np.array(col) for col in zip(*rows, strict=True))
+        metadata = {
+            "n_particles": self.system.n_particles,
+            "dim": self.system.dim,
+            "box_size": self.system.box_size,
+            "density": self.system.density,
+            "dt": self.dt,
+            "steps": steps,
+            "integrator": type(self.integrator).__name__,
+            "ensemble": self.ensemble,
+            "degrees_of_freedom": self.integrator.temperature_degrees_of_freedom(
+                self.system
+            ),
+            "potential": type(self.potential).__name__,
+            "epsilon": getattr(self.potential, "epsilon", None),
+            "sigma": getattr(self.potential, "sigma", None),
+            "cutoff": getattr(self.potential, "cutoff", None),
+            "shifted": getattr(self.potential, "shift", None),
+        }
+        metadata.update(self.integrator.metadata())
+
         return SimulationResult(
             time=t,
             kinetic=k,
@@ -102,18 +125,5 @@ class SimulationEngine:
             pressure=p,
             momentum=mom,
             trajectory=None if frames is None else np.array(frames),
-            metadata={
-                "n_particles": self.system.n_particles,
-                "dim": self.system.dim,
-                "box_size": self.system.box_size,
-                "density": self.system.density,
-                "dt": self.dt,
-                "steps": steps,
-                "integrator": type(self.integrator).__name__,
-                "potential": type(self.potential).__name__,
-                "epsilon": getattr(self.potential, "epsilon", None),
-                "sigma": getattr(self.potential, "sigma", None),
-                "cutoff": getattr(self.potential, "cutoff", None),
-                "shifted": getattr(self.potential, "shift", None),
-            },
+            metadata=metadata,
         )

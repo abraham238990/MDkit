@@ -1,7 +1,13 @@
 import numpy as np
 import pytest
 
-from mdkit import LennardJones, ParticleSystem, SimulationEngine, radial_distribution
+from mdkit import (
+    LangevinBAOAB,
+    LennardJones,
+    ParticleSystem,
+    SimulationEngine,
+    radial_distribution,
+)
 from mdkit.io.trajectory import load_result, save_result
 
 
@@ -50,4 +56,24 @@ def test_io_roundtrip(tmp_path):
     assert np.array_equal(back.total, res.total)
     assert np.array_equal(back.trajectory, res.trajectory)
     assert back.metadata["seed"] == 9
-    assert back.metadata["mdkit_version"] == "0.2.0"
+    assert back.metadata["mdkit_version"] == "0.3.0"
+
+
+def test_nvt_io_roundtrip_preserves_thermostat_metadata(tmp_path):
+    system = ParticleSystem.lattice(4, density=0.6, temperature=1.2, seed=11)
+    result = SimulationEngine(
+        system,
+        LennardJones(cutoff=2.0),
+        integrator=LangevinBAOAB(temperature=0.9, gamma=1.3, seed=77),
+        dt=0.002,
+    ).run(steps=20, sample_every=5)
+    path = tmp_path / "nvt_run.npz"
+    save_result(result, path)
+    loaded = load_result(path)
+
+    assert loaded.metadata["ensemble"] == "NVT"
+    assert loaded.metadata["thermostat"] == "Langevin"
+    assert loaded.metadata["splitting"] == "BAOAB"
+    assert loaded.metadata["target_temperature"] == 0.9
+    assert loaded.metadata["friction_coefficient"] == 1.3
+    assert loaded.metadata["random_seed"] == 77

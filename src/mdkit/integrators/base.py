@@ -24,6 +24,14 @@ class Integrator:
     def reset(self) -> None:
         """Reset internal state. Stateless integrators need no action."""
 
+    def temperature_degrees_of_freedom(self, system) -> int:
+        """Return the degrees of freedom used to report kinetic temperature."""
+        return system.degrees_of_freedom
+
+    def metadata(self) -> dict:
+        """Return optional integrator parameters for result metadata."""
+        return {}
+
     @staticmethod
     def validate_timestep(dt: float) -> None:
         """Raise a clear error when a non-positive or non-finite step is used."""

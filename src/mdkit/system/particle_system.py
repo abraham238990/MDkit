@@ -35,8 +35,12 @@ class ParticleSystem:
             raise ValueError("velocities must have the same shape as positions")
         if self.masses.shape != (self.positions.shape[0],):
             raise ValueError("masses must have shape (N,)")
-        if self.box_size <= 0:
-            raise ValueError("box_size must be positive")
+        if not np.all(np.isfinite(self.positions)) or not np.all(np.isfinite(self.velocities)):
+            raise ValueError("positions and velocities must contain only finite values")
+        if not np.all(np.isfinite(self.masses)) or np.any(self.masses <= 0):
+            raise ValueError("masses must contain finite, positive values")
+        if not np.isfinite(self.box_size) or self.box_size <= 0:
+            raise ValueError("box_size must be finite and positive")
 
         self.positions = wrap_positions(self.positions, self.box_size)
 

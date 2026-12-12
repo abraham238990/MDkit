@@ -83,3 +83,39 @@ def plot_integrator_comparison(comparison, metric="energy_drift", ax=None):
     ax.set_xlabel("Integrator")
     ax.tick_params(axis="x", rotation=20)
     return ax
+
+
+def plot_velocity_component_distribution(
+    system, temperature, mass=None, component=0, bins=40, ax=None
+):
+    """Plot a velocity-component histogram with its Maxwell-Boltzmann PDF.
+
+    The selected component is one Cartesian direction (0, 1 or 2). For a
+    system with non-identical particle masses, pass the mass whose
+    distribution is being inspected; otherwise the system must be
+    monodisperse.
+    """
+    from mdkit.analysis.maxwell_boltzmann import maxwell_boltzmann_velocity_pdf
+
+    if component not in range(system.dim):
+        raise ValueError("component must identify an existing Cartesian direction")
+    if not isinstance(bins, int) or bins <= 0:
+        raise ValueError("bins must be a positive integer")
+    if mass is None:
+        if not np.allclose(system.masses, system.masses[0]):
+            raise ValueError("mass must be provided for systems with different particle masses")
+        mass = float(system.masses[0])
+
+    values = system.velocities[:, component]
+    ax = ax or _plt().subplots()[1]
+    ax.hist(values, bins=bins, density=True, alpha=0.55, label="Simulation")
+    sigma = np.sqrt(float(temperature) / float(mass))
+    lower = min(float(np.min(values)), -4.0 * sigma)
+    upper = max(float(np.max(values)), 4.0 * sigma)
+    grid = np.linspace(lower, upper, 400)
+    pdf = maxwell_boltzmann_velocity_pdf(grid, temperature, mass=mass)
+    ax.plot(grid, pdf, label="Maxwell-Boltzmann")
+    ax.set_xlabel(f"Velocity component v[{component}] (reduced units)")
+    ax.set_ylabel("Probability density")
+    ax.legend()
+    return ax

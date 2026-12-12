@@ -2,6 +2,7 @@
 
 from mdkit.integrators.base import Integrator
 from mdkit.integrators.euler_cromer import EulerCromer
+from mdkit.integrators.langevin import Langevin, LangevinBAOAB
 from mdkit.integrators.leapfrog import Leapfrog
 from mdkit.integrators.velocity_verlet import VelocityVerlet
 from mdkit.integrators.verlet import Verlet
@@ -14,6 +15,8 @@ __all__ = [
     "EulerCromer",
     "Integrator",
     "Leapfrog",
+    "Langevin",
+    "LangevinBAOAB",
     "PositionVerlet",
     "Verlet",
     "VelocityVerlet",
