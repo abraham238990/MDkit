@@ -19,17 +19,17 @@ O projeto não tem como objetivo competir com softwares consolidados, como LAMMP
 - **Visualização:** Matplotlib.
 - **Testes:** pytest.
 - **Modelo de interação:** Potencial de Lennard-Jones.
-- **Ensembles implementados:** NVE.
+- **Ensembles implementados:** NVE e NVT.
 - **Dimensionalidade:** Sistemas bidimensionais (2D) e tridimensionais (3D).
 - **Licença:** MIT.
 
-![Python](https://img.shields.io/badge/python-3.9%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-alpha%20v0.2.0-orange)
+![Python](https://img.shields.io/badge/python-3.9%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Status](https://img.shields.io/badge/status-alpha%20v0.3.0-orange)
 
 ---
 
-## 1. Funcionalidades Implementadas — v0.2.0
+## 1. Funcionalidades Implementadas — v0.3.0
 
-A versão 0.2.0 reúne ferramentas para simulações de fluidos clássicos com potencial de Lennard-Jones e amplia as opções de integração temporal disponíveis.
+A versão 0.3.0 reúne ferramentas para simulações de fluidos clássicos com potencial de Lennard-Jones, amplia as opções de integração temporal e introduz dinâmica estocástica no ensemble canônico (NVT).
 
 | Funcionalidade | Descrição |
 | --- | --- |
@@ -37,9 +37,12 @@ A versão 0.2.0 reúne ferramentas para simulações de fluidos clássicos com p
 | Potencial de Lennard-Jones | Cálculo de energia potencial e forças entre partículas. |
 | Condições periódicas de contorno | Implementação da convenção da imagem mínima (*Minimum Image Convention*). |
 | Potencial truncado e deslocado | Aplicação de raio de corte com deslocamento da energia. |
-| Integração temporal | Euler-Cromer, Verlet de posição, Leapfrog e *Velocity Verlet*. |
+| Integração temporal | Euler-Cromer, Verlet de posição, Leapfrog, *Velocity Verlet* e Langevin BAOAB. |
 | Comparação de integradores | Execução controlada dos métodos a partir das mesmas condições iniciais, com métricas de energia, temperatura, momento linear e tempo de execução. |
 | Ensemble NVE | Simulações com número de partículas, volume e energia constantes. |
+| Termostato de Langevin | Controle térmico estocástico por meio do esquema de integração BAOAB. |
+| Ensemble NVT | Simulações com número de partículas, volume e temperatura-alvo controlados estatisticamente. |
+| Distribuição de Maxwell-Boltzmann | Funções de densidade de probabilidade para componentes de velocidade e módulo da velocidade em 2D e 3D. |
 | Propriedades físicas | Energia cinética, potencial e total, temperatura, pressão e momento linear. |
 | Análise estrutural | Cálculo da função de distribuição radial g(r). |
 | Reprodutibilidade | Condições iniciais com sementes aleatórias controladas. |
@@ -222,7 +225,7 @@ Não é aplicada correção de cauda (*tail correction*) nesta versão.
 
 ### 4.2. Integração Temporal
 
-A versão 0.2.0 disponibiliza quatro integradores. Todos implementam a mesma interface e podem ser utilizados pelo `SimulationEngine`, sem alterações no potencial de interação ou no restante do motor.
+A versão 0.3.0 disponibiliza quatro integradores determinísticos e o integrador estocástico Langevin BAOAB. Todos implementam a mesma interface e podem ser utilizados pelo `SimulationEngine`, sem alterações no potencial de interação ou no restante do motor.
 
 #### Euler-Cromer
 
@@ -332,13 +335,19 @@ $$
 
 Em que $K$ representa a energia cinética total e $N_f$ o número de graus de liberdade.
 
-Na implementação atual:
+Para as simulações NVE existentes, o MDkit mantém a convenção de remover os graus de liberdade associados ao momento linear total:
 
 $$
 N_f=dN-d
 $$
 
-Essa expressão considera a remoção do momento linear total durante a inicialização.
+No integrador de Langevin, o ruído atua independentemente em todas as componentes de velocidade e o momento do centro de massa não é restringido. Por isso, a temperatura reportada no ensemble NVT utiliza:
+
+$$
+N_f=dN
+$$
+
+O motor seleciona a contagem de graus de liberdade de acordo com o integrador utilizado.
 
 **Pressão:**
 
@@ -423,6 +432,96 @@ Os tempos de execução servem como referência exploratória, não como benchma
 
 ---
 
+### 4.5. Dinâmica de Langevin e Ensemble NVT
+
+A versão 0.3.0 introduz o termostato de Langevin para permitir simulações no ensemble canônico (NVT). Nesse ensemble, o número de partículas e o volume permanecem constantes, enquanto a energia pode flutuar devido à troca de energia com um reservatório térmico.
+
+A equação de movimento de uma partícula é escrita como:
+
+$$
+m_i\frac{d\mathbf{v}_i}{dt}=\mathbf{F}_i-m_i\gamma\mathbf{v}_i+\mathbf{R}_i(t)
+$$
+
+Em que $m_i$ é a massa da partícula, $\mathbf{F}_i$ é a força conservativa, $\gamma$ é o coeficiente de atrito e $\mathbf{R}_i(t)$ é uma força aleatória com média nula. A amplitude do ruído está relacionada à temperatura pelo teorema de flutuação-dissipação:
+
+$$
+\langle R_{i,\alpha}(t)R_{j,\beta}(t')\rangle=
+2m_i\gamma k_BT\,\delta_{ij}\delta_{\alpha\beta}\delta(t-t')
+$$
+
+No MDkit, as unidades reduzidas adotam $k_B=1$. A versão 0.3.0 implementa a divisão simétrica BAOAB (B-A-O-A-B), que combina atualizações de força, deslocamento e uma etapa exata de Ornstein-Uhlenbeck para o termostato.
+
+#### Configuração de uma simulação NVT
+
+```python
+from mdkit import LangevinBAOAB, LennardJones, ParticleSystem, SimulationEngine
+
+system = ParticleSystem.lattice(
+    n_per_side=5,
+    density=0.7,
+    temperature=1.5,
+    seed=17,
+)
+
+thermostat = LangevinBAOAB(
+    temperature=1.0,  # temperatura-alvo T*
+    gamma=1.0,        # coeficiente de atrito γ*
+    seed=2026,        # reprodutibilidade do ruído
+)
+
+engine = SimulationEngine(
+    system,
+    LennardJones(cutoff=2.5),
+    integrator=thermostat,
+    dt=0.002,
+)
+
+# Equilibração
+engine.run(steps=5000, sample_every=20)
+
+# Produção
+result = engine.run(
+    steps=15000,
+    sample_every=20,
+    save_trajectory_every=100,
+)
+
+print(result.metadata["ensemble"])          # NVT
+print(result.metadata["target_temperature"]) # 1.0
+print(result.temperature.mean())
+```
+
+O parâmetro `temperature` define a temperatura-alvo, `gamma` controla a intensidade do acoplamento dissipativo ao banho térmico e `seed` controla a sequência pseudoaleatória utilizada pelo termostato. Com a mesma condição inicial, os mesmos parâmetros e a mesma semente, a trajetória é reprodutível.
+
+A classe `Langevin` também está disponível como um alias de `LangevinBAOAB`. A classe `VelocityVerlet` continua sendo o integrador padrão, de modo que simulações NVE já existentes permanecem compatíveis.
+
+#### Distribuição de velocidades
+
+No equilíbrio térmico, cada componente cartesiana da velocidade segue uma distribuição gaussiana:
+
+$$
+f(v_\alpha)=\sqrt{\frac{m}{2\pi k_BT}}\exp\left(-\frac{mv_\alpha^2}{2k_BT}\right)
+$$
+
+O MDkit disponibiliza as funções `maxwell_boltzmann_velocity_pdf()` e `maxwell_boltzmann_speed_pdf()` para calcular, respectivamente, a densidade de probabilidade de uma componente de velocidade e a distribuição do módulo da velocidade em 2D ou 3D. Para comparar os dados de uma simulação com a distribuição teórica, também é possível utilizar:
+
+```python
+from mdkit.visualization.plots import plot_velocity_component_distribution
+
+plot_velocity_component_distribution(
+    system,
+    temperature=1.0,
+    component=0,
+    bins=35,
+)
+```
+
+A concordância deve ser avaliada após a equilibração e com uma quantidade suficiente de partículas e amostras. A temperatura instantânea apresenta flutuações naturais no ensemble NVT; portanto, não se espera que permaneça exatamente igual ao valor-alvo em todos os instantes.
+
+**Observação:** a energia total não é conservada em uma simulação Langevin, pois o sistema troca energia com o reservatório térmico. Assim, `energy_drift()` continua disponível, mas não deve ser utilizado como critério de conservação para validar uma trajetória NVT. Nesse caso, devem ser avaliados a temperatura média, suas flutuações, a distribuição de velocidades e a reprodutibilidade estatística.
+
+---
+
 ## 5. Arquitetura e Organização do Código
 
 O MDkit foi desenvolvido com uma arquitetura modular, na qual cada componente possui uma responsabilidade específica.
@@ -444,13 +543,13 @@ MDkit/
 │       │   └── Potential interface, LennardJones
 │       │
 │       ├── integrators/
-│       │   └── Integrator, EulerCromer, Verlet, Leapfrog, VelocityVerlet
+│       │   └── Integrator, EulerCromer, Verlet, Leapfrog, VelocityVerlet, LangevinBAOAB
 │       │
 │       ├── properties/
 │       │   └── energies, temperature, pressure, momentum
 │       │
 │       ├── analysis/
-│       │   └── radial distribution and integrator comparison
+│       │   └── radial distribution, integrator comparison, Maxwell-Boltzmann PDFs
 │       │
 │       ├── simulation/
 │       │   └── SimulationEngine
@@ -500,6 +599,9 @@ O MDkit utiliza `pytest` para executar testes automatizados que verificam os pri
 | Terceira Lei de Newton | Força resultante total igual a zero. |
 | Condições periódicas | Interações entre partículas através das fronteiras periódicas. |
 | Ensemble NVE | Conservação da energia e do momento linear. |
+| Ensemble NVT | Relaxação da temperatura em direção ao valor-alvo e flutuações térmicas. |
+| Langevin BAOAB | Reprodutibilidade para semente fixa e comportamento do termostato. |
+| Maxwell-Boltzmann | Normalização das densidades de probabilidade e comparação estatística dos momentos de velocidade. |
 | Integradores | Execução e verificação básica dos quatro métodos disponíveis. |
 | Comparação | Mesmas condições iniciais para todos os integradores e consistência das métricas retornadas. |
 | Reversibilidade | Verificação da reversibilidade temporal. |
@@ -523,30 +625,32 @@ A suíte de testes permite identificar inconsistências matemáticas e computaci
 
 ## 7. Limitações da Versão Atual
 
-A versão `0.2.0` amplia a implementação inicial com novos algoritmos de integração temporal e uma ferramenta para compará-los sob condições controladas.
+A versão `0.3.0` amplia o MDkit com dinâmica de Langevin e simulações no ensemble NVT. Apesar desse avanço, algumas limitações ainda precisam ser consideradas:
 
-Algumas limitações ainda precisam ser consideradas:
+- **Complexidade computacional:** o cálculo das forças utiliza operações vetorizadas com NumPy, mas ainda apresenta complexidade $O(N^2)$. O custo de processamento e a memória necessária para as matrizes de distâncias crescem quadraticamente com o número de partículas.
+- **Listas de vizinhos:** ainda não foram implementadas estruturas como *Cell Lists* ou *Verlet Lists*. Mesmo com raio de corte, as distâncias entre todos os pares são calculadas antes da seleção das interações.
+- **Ensembles disponíveis:** estão implementados NVE e NVT. Ainda não há controle de pressão ou variação dinâmica do volume, portanto o ensemble NPT não está disponível.
+- **Termostatos:** o único método de controle térmico implementado é o termostato de Langevin com divisão BAOAB. Outros métodos, como Nosé-Hoover e Berendsen, não estão disponíveis.
+- **Comparação estatística:** a ferramenta de comparação entre integradores foi projetada principalmente para métodos determinísticos. A avaliação de métodos estocásticos exige protocolos específicos, múltiplas sementes aleatórias e análise de médias e distribuições em regime estacionário.
+- **Modelos de interação:** a implementação contempla o potencial de Lennard-Jones, sem correções de cauda (*tail corrections*) ou deslocamento das forças no raio de corte. Potenciais adicionais, inclusive interações coulombianas, ainda não estão disponíveis.
+- **Representação dos sistemas:** o foco permanece em partículas não ligadas em 2D e 3D. Moléculas com ligações químicas, ângulos, diedros, restrições geométricas e topologias complexas ainda não são contempladas.
+- **Unidades:** as simulações utilizam unidades reduzidas de Lennard-Jones, com $\varepsilon=\sigma=m=k_B=1$ como convenção de referência. Ainda não existe uma camada geral de conversão para diferentes sistemas de unidades.
 
-- **Complexidade computacional:** o cálculo das forças utiliza uma abordagem vetorizada com NumPy, mas apresenta complexidade $O(N^2)$.
-- **Listas de vizinhos:** ainda não foram implementadas estruturas como *Cell Lists* ou *Verlet Lists*.
-- **Ensembles:** atualmente, apenas o ensemble NVE está implementado.
-- **Comparação de integradores:** a ferramenta fornece indicadores de conservação e tempo de execução, mas ainda não substitui benchmarks estatísticos extensos com múltiplas sementes e tamanhos de sistema.
-- **Potenciais:** a implementação atual contempla o potencial de Lennard-Jones.
-- **Sistemas:** o foco está em sistemas simples de partículas, sem ainda contemplar moléculas com ligações químicas e topologias complexas.
+Diante dessas limitações, o MDkit continua direcionado a sistemas simples e de pequeno a médio porte. O principal obstáculo para ampliar o número de partículas permanece sendo a avaliação de interações entre todos os pares, e não o algoritmo de integração temporal isoladamente.
 
-Por essas razões, a aplicação atual é mais adequada para sistemas de até aproximadamente mil partículas, dependendo do hardware e dos parâmetros da simulação.
+A implementação do NVT também não significa que a temperatura seja mantida exatamente constante a cada passo. O termostato controla a distribuição estatística das velocidades, e a temperatura instantânea apresenta flutuações físicas esperadas no ensemble canônico.
 
 ---
 
 ## 8. Roadmap de Desenvolvimento
 
-O desenvolvimento do MDkit será realizado de forma incremental, com a implementação e validação de novos algoritmos e funcionalidades. A versão 0.2.0 corresponde à versão descrita neste repositório; as versões seguintes representam os próximos objetivos de desenvolvimento.
+O desenvolvimento do MDkit será realizado de forma incremental, com a implementação e validação de novos algoritmos e funcionalidades. A versão 0.3.0 corresponde à versão descrita neste repositório; as versões seguintes representam os próximos objetivos de desenvolvimento.
 
 | Versão | Funcionalidades |
 | --- | --- |
 | **0.1.0** | Sistemas de partículas, potencial de Lennard-Jones, Velocity Verlet, ensemble NVE e análises básicas. |
 | **0.2.0** | Euler-Cromer, Verlet e Leapfrog, além de ferramenta de comparação entre métodos. |
-| **0.3.0** | Implementação do termostato de Langevin e simulações no ensemble NVT. |
+| **0.3.0** | Implementação do termostato de Langevin com BAOAB, simulações no ensemble NVT e validação da distribuição de velocidades de Maxwell-Boltzmann. |
 | **0.4.0** | Deslocamento quadrático médio (MSD), função de autocorrelação de velocidades (VACF) e coeficiente de difusão. |
 | **0.5.0** | Potencial harmônico e implementação de partículas ligadas. |
 | **0.6.0** | Interações coulombianas e outros potenciais. |
