@@ -55,7 +55,7 @@ A versão 1.0.0 consolida os recursos físicos e computacionais desenvolvidos at
 | Topologia de ligações | Classe `Topology`: pares ligados com $k$ e $r_0$ por ligação, construtores de cadeias e anéis, moléculas (componentes conexos) e exclusões por distância na topologia. |
 | Potenciais ligados | `HarmonicBond`, `HarmonicAngle`, `PeriodicTorsion` e `HarmonicImproper`, com termos armazenados na `Topology`. |
 | Morse ligado | `MorseBond` com profundidade e largura por ligação ou valores padrão do potencial. |
-| Interações coulombianas | `Coulomb`: potencial $k_e q_iq_j/r$, cargas por partícula e deslocamento da energia e da força no corte. |
+| Interações coulombianas | `Coulomb`: potencial $k_e q_i q_j/r$, cargas por partícula e deslocamento da energia e da força no corte. |
 | Potencial de Morse | `Morse`: interação par a par anharmônica com profundidade, largura e distância de equilíbrio configuráveis. |
 | Eletrostática periódica | `Ewald` como referência direta e `PME`/`ParticleMeshEwald` com atribuição B-spline de quarta ordem, FFT 3D, forças e virial para células cúbicas 3D neutras. |
 | Tipos atômicos | `AtomType` e `ForceField` atribuem massa/carga e parâmetros LJ heterogêneos por partícula; mistura Lorentz–Berthelot ou geométrica. |
@@ -65,7 +65,7 @@ A versão 1.0.0 consolida os recursos físicos e computacionais desenvolvidos at
 | Exclusão e escala de pares ligados | Lennard-Jones e Coulomb suportam exclusões topológicas e escala opcional de pares 1–4 (`one_four_scale`); o `ForceField` pode montar os dois potenciais não ligados. |
 | Construção de sistemas ligados | `ParticleSystem.chains()` cria cadeias poliméricas em rede, sem sobreposição. |
 | Análise molecular | Comprimentos de ligação, moléculas inteiras através das fronteiras periódicas, centro de massa, raio de giro e distância extremo a extremo. |
-| Aviso de passo temporal | O `SimulationEngine` avisa quando $\omega_{max}\,\Delta t$ é grande demais para as ligações mais rígidas. |
+| Aviso de passo temporal | O `SimulationEngine` avisa quando $\omega_{\max}\,\Delta t$ é grande demais para as ligações mais rígidas. |
 | Correções de cauda do LJ | `tail_energy_per_particle()` e `tail_pressure()` em 2D e 3D, aplicadas apenas quando solicitadas. |
 | Reprodutibilidade | Condições iniciais com sementes aleatórias controladas. |
 | Exportação de dados | Armazenamento `.npz` convencional ou gravação incremental em `.npy` por `stream_trajectory_path`, com arrays mapeados em memória. |
@@ -484,7 +484,7 @@ Em que $m_i$ é a massa da partícula, $\mathbf{F}_i$ é a força conservativa, 
 
 $$
 \langle R_{i,\alpha}(t)R_{j,\beta}(t')\rangle=
-2m_i\gamma k_BT\,\delta_{ij}\delta_{\alpha\beta}\delta(t-t')
+2m_i\gamma k_B T\,\delta_{ij}\delta_{\alpha\beta}\delta(t-t')
 $$
 
 No MDkit, as unidades reduzidas adotam $k_B=1$. A versão 0.3.0 implementa a divisão simétrica BAOAB (B-A-O-A-B), que combina atualizações de força, deslocamento e uma etapa exata de Ornstein-Uhlenbeck para o termostato.
@@ -538,7 +538,7 @@ A classe `Langevin` também está disponível como um alias de `LangevinBAOAB`. 
 No equilíbrio térmico, cada componente cartesiana da velocidade segue uma distribuição gaussiana:
 
 $$
-f(v_\alpha)=\sqrt{\frac{m}{2\pi k_BT}}\exp\left(-\frac{mv_\alpha^2}{2k_BT}\right)
+f(v_\alpha)=\sqrt{\frac{m}{2\pi k_B T}}\exp\left(-\frac{mv_\alpha^2}{2k_B T}\right)
 $$
 
 O MDkit disponibiliza as funções `maxwell_boltzmann_velocity_pdf()` e `maxwell_boltzmann_speed_pdf()` para calcular, respectivamente, a densidade de probabilidade de uma componente de velocidade e a distribuição do módulo da velocidade em 2D ou 3D. Para comparar os dados de uma simulação com a distribuição teórica, também é possível utilizar:
@@ -565,17 +565,19 @@ A versão 0.4.0 calcula o coeficiente de **autodifusão** $D$ por duas rotas ind
 **Relação de Einstein**, a partir do deslocamento quadrático médio:
 
 $$
-\mathrm{MSD}(\tau)=\left\langle \left|\mathbf{r}_i(t+\tau)-\mathbf{r}_i(t)\right|^2\right\rangle_{i,t},
-\qquad
-D=\lim_{\tau\to\infty}\frac{\mathrm{MSD}(\tau)}{2d\,\tau}
+\begin{aligned}
+\mathrm{MSD}(\tau) &= \left\langle \left|\mathbf{r}_i(t+\tau)-\mathbf{r}_i(t)\right|^2 \right\rangle_{i,t}, \\
+D &= \lim_{\tau\to\infty}\frac{\mathrm{MSD}(\tau)}{2d\,\tau}.
+\end{aligned}
 $$
 
 **Relação de Green-Kubo**, a partir da autocorrelação de velocidades:
 
 $$
-C(\tau)=\left\langle \mathbf{v}_i(t)\cdot\mathbf{v}_i(t+\tau)\right\rangle_{i,t},
-\qquad
-D=\frac{1}{d}\int_0^\infty C(\tau)\,d\tau
+\begin{aligned}
+C(\tau) &= \left\langle \mathbf{v}_i(t)\cdot\mathbf{v}_i(t+\tau) \right\rangle_{i,t}, \\
+D &= \frac{1}{d}\int_0^\infty C(\tau)\,d\tau.
+\end{aligned}
 $$
 
 Em ambos os casos, $d$ é a dimensionalidade do sistema e a média é feita sobre todas as partículas e sobre **todas** as origens de tempo (janela deslizante), calculada com FFT, com custo $O(T\log T)$ no número de quadros $T$.
@@ -631,9 +633,11 @@ As incertezas são o erro padrão da média sobre as partículas, tratadas como 
 Para partículas livres com atrito de Langevin ($m=1$), as três grandezas têm solução exata:
 
 $$
-D=\frac{k_BT}{\gamma},\qquad
-\frac{C(t)}{C(0)}=e^{-\gamma t},\qquad
-\mathrm{MSD}(t)=2dD\left[t-\frac{1-e^{-\gamma t}}{\gamma}\right]
+\begin{aligned}
+D &= \frac{k_B T}{\gamma}, \\
+\frac{C(t)}{C(0)} &= e^{-\gamma t}, \\
+\mathrm{MSD}(t) &= 2dD\left[t-\frac{1-e^{-\gamma t}}{\gamma}\right].
+\end{aligned}
 $$
 
 O exemplo `examples/07_free_brownian_validation.py` usa `IdealGas` com Langevin BAOAB ($T^*=1$, $\gamma=1$) e recupera esses resultados:
@@ -698,7 +702,10 @@ O caminho de avaliação completa dos potenciais continua disponível e permanec
 Por padrão, `LennardJones` preserva o deslocamento apenas da energia (`shift=True`), que torna $U(r_c)=0$, mas deixa uma descontinuidade na força. A opção `force_shift=True` também corrige a inclinação no corte:
 
 $$
-U_{fs}(r)=U(r)-U(r_c)+(r-r_c)F(r_c),\qquad F_{fs}(r)=F(r)-F(r_c)
+\begin{aligned}
+U_{fs}(r) &= U(r)-U(r_c)+(r-r_c)F(r_c), \\
+F_{fs}(r) &= F(r)-F(r_c).
+\end{aligned}
 $$
 
 Assim, energia e força tendem continuamente a zero quando $r\to r_c$. A opção requer corte finito e tem precedência sobre `shift`; o padrão anterior não muda. As funções de correção de cauda ainda não são válidas para esse potencial modificado e geram `ValueError` quando chamadas com `force_shift=True`.
@@ -711,9 +718,12 @@ A partir da versão 0.5.0, o MDkit separa dois conceitos: a **topologia** diz *q
 O potencial harmônico entre duas partículas ligadas, a força e a contribuição ao virial são:
 
 $$
-U(r)=\frac12 k\,(r-r_0)^2,\qquad
-\vec F_i=-k\,(r-r_0)\,\hat r_{ij},\qquad
-W=\sum_{\text{ligações}}\vec r_{ij}\cdot\vec F_{ij}=-\sum_{\text{ligações}} k\,(r-r_0)\,r
+\begin{aligned}
+U(r) &= \frac12 k\,(r-r_0)^2, \\
+\mathbf F_{ij} &= -k\,(r-r_0)\,\hat{\mathbf r}_{ij}, \\
+W &= \sum_{\text{ligações}}\mathbf r_{ij}\cdot\mathbf F_{ij}
+   = -\sum_{\text{ligações}} k\,(r-r_0)\,r.
+\end{aligned}
 $$
 
 #### Definindo as ligações
@@ -764,7 +774,7 @@ Por convenção, a ligação substitui a interação não ligada entre os pares 
 
 #### Passo temporal
 
-As ligações são as vibrações mais rápidas do sistema. Para um par com massas $m_1$ e $m_2$, $\omega=\sqrt{k/\mu}$ com $\mu=m_1m_2/(m_1+m_2)$ e, em uma cadeia longa de massas iguais, $\omega_{max}=\sqrt{4k/m}$. O Velocity Verlet é instável para $\omega\,\Delta t>2$ e impreciso muito antes disso. `HarmonicBond.max_frequency()` calcula uma cota superior de $\omega_{max}$, e o `SimulationEngine` emite um aviso quando $\omega_{max}\Delta t>0{,}5$, sugerindo $\Delta t\leq 0{,}1/\omega_{max}$. Como referência, $k=100$ ($\omega_{max}=20$) com $\Delta t=0{,}003$ dá $\omega_{max}\Delta t=0{,}06$.
+As ligações são as vibrações mais rápidas do sistema. Para um par com massas $m_1$ e $m_2$, $\omega=\sqrt{k/\mu}$ com $\mu=m_1m_2/(m_1+m_2)$ e, em uma cadeia longa de massas iguais, $\omega_{\max}=\sqrt{4k/m}$. O Velocity Verlet é instável para $\omega\,\Delta t>2$ e impreciso muito antes disso. `HarmonicBond.max_frequency()` calcula uma cota superior de $\omega_{\max}$, e o `SimulationEngine` emite um aviso quando $\omega_{\max}\Delta t>0{,}5$, sugerindo $\Delta t\leq 0{,}1/\omega_{\max}$. Como referência, $k=100$ ($\omega_{\max}=20$) com $\Delta t=0{,}003$ dá $\omega_{\max}\Delta t=0{,}06$.
 
 #### Análise de moléculas
 
@@ -784,7 +794,7 @@ Essas funções tornam as moléculas inteiras seguindo as ligações através da
 
 ![Vibração de um dímero](docs/harmonic_dimer.png)
 
-**Estatística de Boltzmann.** Em cadeias ideais (apenas ligações harmônicas, sem interação não ligada) os comprimentos de ligação são independentes, com distribuição exata $P(r)\propto r^2\exp\left[-k(r-r_0)^2/2k_BT\right]$. Com Langevin ($k=50$, $T^*=1$), o comprimento médio e a variância $\langle(r-r_0)^2\rangle$ coincidem com a integração numérica dessa distribuição, a $0{,}03\,\%$ e $0{,}5\,\%$, respectivamente.
+**Estatística de Boltzmann.** Em cadeias ideais (apenas ligações harmônicas, sem interação não ligada) os comprimentos de ligação são independentes, com distribuição exata $P(r)\propto r^2\exp\left[-\frac{k(r-r_0)^2}{2k_B T}\right]$. Com Langevin ($k=50$, $T^*=1$), o comprimento médio e a variância $\langle(r-r_0)^2\rangle$ coincidem com a integração numérica dessa distribuição, a $0{,}03\,\%$ e $0{,}5\,\%$, respectivamente.
 
 **Polímero esferas-e-molas.** O exemplo `examples/09_bead_spring_polymer.py` simula 18 cadeias de 12 contas ($\rho^*=0{,}6$, $k=100$, $r_0=1$, $T^*=1$, Langevin) com Lennard-Jones entre as contas não ligadas:
 
@@ -805,9 +815,16 @@ A razão $\langle R_{ee}^2\rangle/\langle R_g^2\rangle$ vale 6 para uma cadeia g
 O truncamento em $r_c$ ignora as interações de longo alcance. Supondo $g(r)=1$ para $r>r_c$, as contribuições são (em 3D):
 
 $$
-\frac{U_{cauda}}{N}=\frac{8}{3}\pi\rho\varepsilon\sigma^3\left[\frac13\left(\frac{\sigma}{r_c}\right)^{9}-\left(\frac{\sigma}{r_c}\right)^{3}\right],
-\qquad
-P_{cauda}=\frac{16}{3}\pi\rho^2\varepsilon\sigma^3\left[\frac23\left(\frac{\sigma}{r_c}\right)^{9}-\left(\frac{\sigma}{r_c}\right)^{3}\right]
+\begin{aligned}
+\frac{U_{\mathrm{cauda}}}{N}
+&= \frac{8}{3}\pi\rho\varepsilon\sigma^3
+\left[\frac13\left(\frac{\sigma}{r_c}\right)^9
+-\left(\frac{\sigma}{r_c}\right)^3\right], \\
+P_{\mathrm{cauda}}
+&= \frac{16}{3}\pi\rho^2\varepsilon\sigma^3
+\left[\frac23\left(\frac{\sigma}{r_c}\right)^9
+-\left(\frac{\sigma}{r_c}\right)^3\right].
+\end{aligned}
 $$
 
 ```python
@@ -828,16 +845,16 @@ A versão 0.6.0 introduz dois modelos de interação par a par. O primeiro descr
 A energia potencial entre duas partículas com cargas $q_i$ e $q_j$ é:
 
 $$
-U_{ij}(r)=k_e\frac{q_iq_j}{r}
+U_{ij}(r)=k_e\frac{q_i q_j}{r}
 $$
 
 O módulo radial da força é:
 
 $$
-F_{ij}(r)=k_e\frac{q_iq_j}{r^2}
+\left|F_{ij}(r)\right|=k_e\frac{\left|q_i q_j\right|}{r^2}
 $$
 
-O sinal do produto $q_iq_j$ determina o caráter da interação: cargas de mesmo sinal se repelem e cargas de sinais opostos se atraem. As cargas são armazenadas em `ParticleSystem.charges`; quando não são informadas, todas as partículas recebem carga zero.
+O sinal do produto $q_i q_j$ determina o caráter da interação: cargas de mesmo sinal se repelem e cargas de sinais opostos se atraem. As cargas são armazenadas em `ParticleSystem.charges`; quando não são informadas, todas as partículas recebem carga zero.
 
 ```python
 import numpy as np
@@ -1179,13 +1196,13 @@ O MDkit utiliza `pytest` para executar testes automatizados que verificam os pri
 | Posições não embrulhadas | Reconstrução a partir de quadros embrulhados e acumulação a cada passo, incluindo cruzamentos múltiplos entre quadros salvos e persistência em `.npz`. |
 | MSD | Concordância entre o algoritmo FFT e o cálculo direto; $\mathrm{MSD}(t)=\langle v^2\rangle t^2$ exato para partículas livres. |
 | VACF | VACF constante para partículas livres e normalização em $C(0)$. |
-| Difusão (analítica) | Movimento browniano livre: $D=k_BT/\gamma$, $C(t)/C(0)=e^{-\gamma t}$ e MSD analítico, pelas rotas de Einstein e de Green-Kubo. |
+| Difusão (analítica) | Movimento browniano livre: $D=k_B T/\gamma$, $C(t)/C(0)=e^{-\gamma t}$ e MSD analítico, pelas rotas de Einstein e de Green-Kubo. |
 | Difusão (líquido) | Concordância entre MSD e Green-Kubo em um líquido de Lennard-Jones em NVE e presença do lobo negativo da VACF. |
 | Lista de vizinhos | Pares candidatos idênticos à busca exaustiva em 2D/3D, periodicidade, ausência de duplicatas e ausência de matriz global de distâncias; energia, virial e forças contra a busca completa. |
 | Topologia | Validação das ligações, exclusões por distância no grafo, moléculas, cópia independente e persistência. |
 | Potencial harmônico | Energia e forças analíticas, forças contra diferenças finitas através das fronteiras periódicas, virial contra $-dU/d\ln\lambda$, terceira lei de Newton. |
 | Dinâmica de ligações | Período de vibração de um dímero com massas diferentes, $\omega=\sqrt{k/\mu}$, e conservação de energia. |
-| Estatística de ligações | Média e variância do comprimento de ligação contra a distribuição de Boltzmann $r^2e^{-k(r-r_0)^2/2T}$ em cadeias ideais. |
+| Estatística de ligações | Média e variância do comprimento de ligação contra a distribuição de Boltzmann $r^2 e^{-\frac{k(r-r_0)^2}{2T}}$ em cadeias ideais. |
 | Ligações e Lennard-Jones | Soma de potenciais, exclusão de pares ligados (1-2 e 1-3), lista de vizinhos idêntica à avaliação completa com exclusões e invalidação de caches quando a topologia muda. |
 | Compatibilidade | Sistemas ligados com Euler-Cromer, Verlet, Leapfrog, Velocity Verlet e Langevin; os integradores de segunda ordem coincidem; sistemas sem ligações inalterados; potenciais próprios (sem herdar de `Potential`) continuam funcionando. |
 | Análise molecular | Cadeia reta atravessando a fronteira: $R_g=a\sqrt{(n^2-1)/12}$ e $R_{ee}=(n-1)a$; `nan` para anéis e ramificações. |
