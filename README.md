@@ -42,7 +42,7 @@ A versão 1.0.0 consolida os recursos físicos e computacionais desenvolvidos at
 | Ensemble NVE | Simulações com número de partículas, volume e energia constantes. |
 | Termostato de Langevin | Controle térmico estocástico por meio do esquema de integração BAOAB. |
 | Ensemble NVT | Simulações com número de partículas, volume e temperatura-alvo controlados estatisticamente por Langevin ou Nosé–Hoover. |
-| Ensemble NPT | Barostato isotrópico Monte Carlo acoplado a um integrador NVT; volume e pressão são amostrados por propostas Metropolis em $\ln V$. |
+| Ensemble NPT | Barostato isotrópico Monte Carlo acoplado a um integrador NVT; volume e pressão são amostrados por propostas Metropolis em $`\ln V`$. |
 | Distribuição de Maxwell-Boltzmann | Funções de densidade de probabilidade para componentes de velocidade e módulo da velocidade em 2D e 3D. |
 | Propriedades físicas | Energia cinética, potencial e total, temperatura, pressão e momento linear. |
 | Análise estrutural | Cálculo da função de distribuição radial g(r). |
@@ -51,11 +51,11 @@ A versão 1.0.0 consolida os recursos físicos e computacionais desenvolvidos at
 | Coeficiente de difusão | Relação de Einstein (MSD) e relação de Green-Kubo (VACF), com janela configurável e erro padrão sobre partículas. |
 | Transporte coletivo (Green–Kubo) | `viscosity_from_stress()` e `thermal_conductivity_from_heat_flux()` calculam integrais de autocorrelação de tensor de tensão e corrente de calor fornecidos pelo usuário. |
 | Lista de vizinhos de Verlet | Lista reutilizável para Lennard-Jones, Coulomb e Morse, construída por células periódicas em 2D e 3D; pode ser independente ou compartilhada. |
-| Avaliação direta em blocos | Lennard-Jones e Coulomb processam pares por blocos para limitar memória temporária sem alterar o custo assintótico $O(N^2)$. |
-| Topologia de ligações | Classe `Topology`: pares ligados com $k$ e $r_0$ por ligação, construtores de cadeias e anéis, moléculas (componentes conexos) e exclusões por distância na topologia. |
+| Avaliação direta em blocos | Lennard-Jones e Coulomb processam pares por blocos para limitar memória temporária sem alterar o custo assintótico $`O(N^2)`$. |
+| Topologia de ligações | Classe `Topology`: pares ligados com $`k`$ e $`r_0`$ por ligação, construtores de cadeias e anéis, moléculas (componentes conexos) e exclusões por distância na topologia. |
 | Potenciais ligados | `HarmonicBond`, `HarmonicAngle`, `PeriodicTorsion` e `HarmonicImproper`, com termos armazenados na `Topology`. |
 | Morse ligado | `MorseBond` com profundidade e largura por ligação ou valores padrão do potencial. |
-| Interações coulombianas | `Coulomb`: potencial $k_e q_i q_j/r$, cargas por partícula e deslocamento da energia e da força no corte. |
+| Interações coulombianas | `Coulomb`: potencial $`k_e q_i q_j / r`$, cargas por partícula e deslocamento da energia e da força no corte. |
 | Potencial de Morse | `Morse`: interação par a par anharmônica com profundidade, largura e distância de equilíbrio configuráveis. |
 | Eletrostática periódica | `Ewald` como referência direta e `PME`/`ParticleMeshEwald` com atribuição B-spline de quarta ordem, FFT 3D, forças e virial para células cúbicas 3D neutras. |
 | Tipos atômicos | `AtomType` e `ForceField` atribuem massa/carga e parâmetros LJ heterogêneos por partícula; mistura Lorentz–Berthelot ou geométrica. |
@@ -65,16 +65,16 @@ A versão 1.0.0 consolida os recursos físicos e computacionais desenvolvidos at
 | Exclusão e escala de pares ligados | Lennard-Jones e Coulomb suportam exclusões topológicas e escala opcional de pares 1–4 (`one_four_scale`); o `ForceField` pode montar os dois potenciais não ligados. |
 | Construção de sistemas ligados | `ParticleSystem.chains()` cria cadeias poliméricas em rede, sem sobreposição. |
 | Análise molecular | Comprimentos de ligação, moléculas inteiras através das fronteiras periódicas, centro de massa, raio de giro e distância extremo a extremo. |
-| Aviso de passo temporal | O `SimulationEngine` avisa quando $\omega_{\max}\,\Delta t$ é grande demais para as ligações mais rígidas. |
+| Aviso de passo temporal | O `SimulationEngine` avisa quando $`\omega_{\max}\,\Delta t`$ é grande demais para as ligações mais rígidas. |
 | Correções de cauda do LJ | `tail_energy_per_particle()` e `tail_pressure()` em 2D e 3D, aplicadas apenas quando solicitadas. |
 | Reprodutibilidade | Condições iniciais com sementes aleatórias controladas. |
 | Exportação de dados | Armazenamento `.npz` convencional ou gravação incremental em `.npy` por `stream_trajectory_path`, com arrays mapeados em memória. |
 
 As simulações utilizam unidades reduzidas, considerando:
 
-$$
+```math
 \varepsilon = \sigma = m = k_B = 1
-$$
+```
 
 Essa abordagem simplifica as equações e permite estudar o comportamento físico do sistema sem depender inicialmente de unidades experimentais específicas.
 
@@ -175,7 +175,7 @@ engine = SimulationEngine(
 )
 ```
 
-O potencial de Lennard-Jones utiliza um raio de corte de $2.5\sigma$, enquanto o passo de integração temporal é definido como $0.004$ unidades reduzidas.
+O potencial de Lennard-Jones utiliza um raio de corte de $`2.5\sigma`$, enquanto o passo de integração temporal é definido como $`0.004`$ unidades reduzidas.
 
 ### Etapa 4: Execução da Simulação
 
@@ -204,7 +204,7 @@ r, g = radial_distribution(
 )
 ```
 
-A função `energy_drift()` permite avaliar a conservação da energia total durante a simulação. Já a função de distribuição radial $g(r)$ fornece informações sobre a organização estrutural das partículas.
+A função `energy_drift()` permite avaliar a conservação da energia total durante a simulação. Já a função de distribuição radial $`g(r)`$ fornece informações sobre a organização estrutural das partículas.
 
 ### Resultado da Simulação
 
@@ -224,40 +224,30 @@ O potencial de Lennard-Jones descreve a interação entre pares de partículas c
 
 Sua expressão matemática é:
 
-$$
-U(r)=4\varepsilon\left[
-\left(\frac{\sigma}{r}\right)^{12}
--
-\left(\frac{\sigma}{r}\right)^6
-\right]
-$$
+```math
+U(r) = 4\varepsilon \left[ \left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^{6} \right]
+```
 
 Em que:
 
-- $U(r)$: energia potencial de interação.
-- $r$: distância entre as partículas.
-- $\varepsilon$: profundidade do poço de potencial.
-- $\sigma$: distância na qual o potencial é nulo.
+- $`U(r)`$: energia potencial de interação.
+- $`r`$: distância entre as partículas.
+- $`\varepsilon`$: profundidade do poço de potencial.
+- $`\sigma`$: distância na qual o potencial é nulo.
 
 A força entre duas partículas é obtida pelo gradiente negativo do potencial:
 
-$$
-F(r)=
-\frac{24\varepsilon}{r}
-\left[
-2\left(\frac{\sigma}{r}\right)^{12}
--
-\left(\frac{\sigma}{r}\right)^6
-\right]
-$$
+```math
+F(r) = \frac{24\varepsilon}{r} \left[ 2\left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^{6} \right]
+```
 
 Na implementação atual, o potencial é truncado e deslocado em relação à energia no raio de corte, garantindo continuidade da energia no limite de interação.
 
 O raio de corte padrão é:
 
-$$
-r_c=2.5\sigma
-$$
+```math
+r_c = 2.5\,\sigma
+```
 
 Não é aplicada correção de cauda (*tail correction*) nesta versão.
 
@@ -269,13 +259,13 @@ A versão 0.3.0 disponibiliza quatro integradores determinísticos e o integrado
 
 O método Euler-Cromer, também conhecido como Euler semi-implícito, atualiza primeiro as velocidades e utiliza os novos valores para atualizar as posições:
 
-$$
-\mathbf{v}_{n+1}=\mathbf{v}_n+\mathbf{a}_n\Delta t
-$$
+```math
+\mathbf{v}_{n+1} = \mathbf{v}_n + \mathbf{a}_n \,\Delta t
+```
 
-$$
-\mathbf{r}_{n+1}=\mathbf{r}_n+\mathbf{v}_{n+1}\Delta t
-$$
+```math
+\mathbf{r}_{n+1} = \mathbf{r}_n + \mathbf{v}_{n+1} \,\Delta t
+```
 
 É um método de primeira ordem, simples e computacionalmente econômico. Sua estrutura semi-implícita costuma ser mais adequada a problemas mecânicos do que a atualização explícita de Euler, mas sua precisão temporal é inferior à dos métodos de segunda ordem.
 
@@ -283,18 +273,15 @@ $$
 
 O Verlet clássico atualiza as posições a partir de duas configurações consecutivas:
 
-$$
-\mathbf{r}_{n+1}=2\mathbf{r}_n-\mathbf{r}_{n-1}
-+\mathbf{a}_n\Delta t^2
-$$
+```math
+\mathbf{r}_{n+1} = 2\,\mathbf{r}_n - \mathbf{r}_{n-1} + \mathbf{a}_n \,\Delta t^2
+```
 
 Como as velocidades não aparecem explicitamente nessa expressão, o MDkit as reconstrói para que propriedades como energia cinética e temperatura possam ser calculadas nos instantes inteiros:
 
-$$
-\mathbf{v}_{n+1}\approx
-\frac{\mathbf{r}_{n+1}-\mathbf{r}_n}{\Delta t}
-+\frac{\Delta t}{6}(2\mathbf{a}_{n+1}+\mathbf{a}_n)
-$$
+```math
+\mathbf{v}_{n+1} \approx \frac{\mathbf{r}_{n+1} - \mathbf{r}_n}{\Delta t} + \frac{\Delta t}{6} \left( 2\,\mathbf{a}_{n+1} + \mathbf{a}_n \right)
+```
 
 O integrador mantém internamente as posições não embrulhadas (*unwrapped*). Isso evita que a passagem de uma partícula pela fronteira periódica seja interpretada como um deslocamento artificialmente grande.
 
@@ -302,13 +289,13 @@ O integrador mantém internamente as posições não embrulhadas (*unwrapped*). 
 
 No método Leapfrog, as velocidades são armazenadas em instantes intermediários, defasadas em meio passo em relação às posições:
 
-$$
-\mathbf{v}_{n+1/2}=\mathbf{v}_{n-1/2}+\mathbf{a}_n\Delta t
-$$
+```math
+\mathbf{v}_{n+1/2} = \mathbf{v}_{n-1/2} + \mathbf{a}_n \,\Delta t
+```
 
-$$
-\mathbf{r}_{n+1}=\mathbf{r}_n+\mathbf{v}_{n+1/2}\Delta t
-$$
+```math
+\mathbf{r}_{n+1} = \mathbf{r}_n + \mathbf{v}_{n+1/2} \,\Delta t
+```
 
 Essa organização permite atualizar posições e velocidades alternadamente. Para manter compatibilidade com as propriedades termodinâmicas do motor, o MDkit também calcula e disponibiliza as velocidades sincronizadas nos instantes inteiros.
 
@@ -316,15 +303,13 @@ Essa organização permite atualizar posições e velocidades alternadamente. Pa
 
 O *Velocity Verlet* atualiza primeiro as posições e as velocidades intermediárias, recalcula as forças e conclui a atualização das velocidades:
 
-$$
-\mathbf{r}_{n+1}=\mathbf{r}_n+\mathbf{v}_n\Delta t
-+\frac{1}{2}\mathbf{a}_n\Delta t^2
-$$
+```math
+\mathbf{r}_{n+1} = \mathbf{r}_n + \mathbf{v}_n \,\Delta t + \tfrac{1}{2}\,\mathbf{a}_n \,\Delta t^2
+```
 
-$$
-\mathbf{v}_{n+1}=\mathbf{v}_n+
-\frac{1}{2}(\mathbf{a}_n+\mathbf{a}_{n+1})\Delta t
-$$
+```math
+\mathbf{v}_{n+1} = \mathbf{v}_n + \tfrac{1}{2} \left( \mathbf{a}_n + \mathbf{a}_{n+1} \right) \Delta t
+```
 
 É um método reversível no tempo, simplético e de segunda ordem, amplamente utilizado em simulações de Dinâmica Molecular. Por isso, continua sendo o integrador padrão do `SimulationEngine`.
 
@@ -367,39 +352,39 @@ O MDkit calcula propriedades físicas fundamentais para acompanhar a evolução 
 
 **Temperatura:**
 
-$$
-T=\frac{2K}{N_f k_B}
-$$
+```math
+T = \frac{2K}{N_f \, k_B}
+```
 
-Em que $K$ representa a energia cinética total e $N_f$ o número de graus de liberdade.
+Em que $`K`$ representa a energia cinética total e $`N_f`$ o número de graus de liberdade.
 
 Para as simulações NVE existentes, o MDkit mantém a convenção de remover os graus de liberdade associados ao momento linear total:
 
-$$
-N_f=dN-d
-$$
+```math
+N_f = dN - d
+```
 
 No integrador de Langevin, o ruído atua independentemente em todas as componentes de velocidade e o momento do centro de massa não é restringido. Por isso, a temperatura reportada no ensemble NVT utiliza:
 
-$$
-N_f=dN
-$$
+```math
+N_f = dN
+```
 
 O motor seleciona a contagem de graus de liberdade de acordo com o integrador utilizado.
 
 **Pressão:**
 
-$$
-P=\frac{2K+W}{dV}
-$$
+```math
+P = \frac{2K + W}{d\,V}
+```
 
 Em que o termo virial é definido por:
 
-$$
-W=\sum_{i<j}\mathbf{r}_{ij}\cdot\mathbf{F}_{ij}
-$$
+```math
+W = \sum_{i<j} \mathbf{r}_{ij} \cdot \mathbf{F}_{ij}
+```
 
-Sendo $d$ a dimensionalidade do sistema, $V$ o volume e $\mathbf{F}_{ij}$ a força entre as partículas.
+Sendo $`d`$ a dimensionalidade do sistema, $`V`$ o volume e $`\mathbf{F}_{ij}`$ a força entre as partículas.
 
 ---
 
@@ -476,18 +461,17 @@ A versão 0.3.0 introduz o termostato de Langevin para permitir simulações no 
 
 A equação de movimento de uma partícula é escrita como:
 
-$$
-m_i\frac{d\mathbf{v}_i}{dt}=\mathbf{F}_i-m_i\gamma\mathbf{v}_i+\mathbf{R}_i(t)
-$$
+```math
+m_i \frac{d\mathbf{v}_i}{dt} = \mathbf{F}_i - m_i \gamma \, \mathbf{v}_i + \mathbf{R}_i(t)
+```
 
-Em que $m_i$ é a massa da partícula, $\mathbf{F}_i$ é a força conservativa, $\gamma$ é o coeficiente de atrito e $\mathbf{R}_i(t)$ é uma força aleatória com média nula. A amplitude do ruído está relacionada à temperatura pelo teorema de flutuação-dissipação:
+Em que $`m_i`$ é a massa da partícula, $`\mathbf{F}_i`$ é a força conservativa, $`\gamma`$ é o coeficiente de atrito e $`\mathbf{R}_i(t)`$ é uma força aleatória com média nula. A amplitude do ruído está relacionada à temperatura pelo teorema de flutuação-dissipação:
 
-$$
-\langle R_{i,\alpha}(t)R_{j,\beta}(t')\rangle=
-2m_i\gamma k_B T\,\delta_{ij}\delta_{\alpha\beta}\delta(t-t')
-$$
+```math
+\left\langle R_{i,\alpha}(t)\, R_{j,\beta}(t') \right\rangle = 2\, m_i \gamma k_B T \; \delta_{ij}\, \delta_{\alpha\beta}\, \delta(t - t')
+```
 
-No MDkit, as unidades reduzidas adotam $k_B=1$. A versão 0.3.0 implementa a divisão simétrica BAOAB (B-A-O-A-B), que combina atualizações de força, deslocamento e uma etapa exata de Ornstein-Uhlenbeck para o termostato.
+No MDkit, as unidades reduzidas adotam $`k_B = 1`$. A versão 0.3.0 implementa a divisão simétrica BAOAB (B-A-O-A-B), que combina atualizações de força, deslocamento e uma etapa exata de Ornstein-Uhlenbeck para o termostato.
 
 #### Configuração de uma simulação NVT
 
@@ -537,9 +521,9 @@ A classe `Langevin` também está disponível como um alias de `LangevinBAOAB`. 
 
 No equilíbrio térmico, cada componente cartesiana da velocidade segue uma distribuição gaussiana:
 
-$$
-f(v_\alpha)=\sqrt{\frac{m}{2\pi k_B T}}\exp\left(-\frac{mv_\alpha^2}{2k_B T}\right)
-$$
+```math
+f(v_\alpha) = \sqrt{\frac{m}{2\pi k_B T}} \; \exp\!\left( -\frac{m\, v_\alpha^2}{2 k_B T} \right)
+```
 
 O MDkit disponibiliza as funções `maxwell_boltzmann_velocity_pdf()` e `maxwell_boltzmann_speed_pdf()` para calcular, respectivamente, a densidade de probabilidade de uma componente de velocidade e a distribuição do módulo da velocidade em 2D ou 3D. Para comparar os dados de uma simulação com a distribuição teórica, também é possível utilizar:
 
@@ -560,33 +544,35 @@ A concordância deve ser avaliada após a equilibração e com uma quantidade su
 
 ### 4.6. Transporte: MSD, VACF e Coeficiente de Difusão
 
-A versão 0.4.0 calcula o coeficiente de **autodifusão** $D$ por duas rotas independentes, que devem concordar para um sistema em equilíbrio.
+A versão 0.4.0 calcula o coeficiente de **autodifusão** $`D`$ por duas rotas independentes, que devem concordar para um sistema em equilíbrio.
 
 **Relação de Einstein**, a partir do deslocamento quadrático médio:
 
-$$
-\begin{aligned}
-\mathrm{MSD}(\tau) &= \left\langle \left|\mathbf{r}_i(t+\tau)-\mathbf{r}_i(t)\right|^2 \right\rangle_{i,t}, \\
-D &= \lim_{\tau\to\infty}\frac{\mathrm{MSD}(\tau)}{2d\,\tau}.
-\end{aligned}
-$$
+```math
+\mathrm{MSD}(\tau) = \left\langle \left| \mathbf{r}_i(t+\tau) - \mathbf{r}_i(t) \right|^2 \right\rangle_{i,t}
+```
+
+```math
+D = \lim_{\tau \to \infty} \frac{\mathrm{MSD}(\tau)}{2d\,\tau}
+```
 
 **Relação de Green-Kubo**, a partir da autocorrelação de velocidades:
 
-$$
-\begin{aligned}
-C(\tau) &= \left\langle \mathbf{v}_i(t)\cdot\mathbf{v}_i(t+\tau) \right\rangle_{i,t}, \\
-D &= \frac{1}{d}\int_0^\infty C(\tau)\,d\tau.
-\end{aligned}
-$$
+```math
+C(\tau) = \left\langle \mathbf{v}_i(t) \cdot \mathbf{v}_i(t+\tau) \right\rangle_{i,t}
+```
 
-Em ambos os casos, $d$ é a dimensionalidade do sistema e a média é feita sobre todas as partículas e sobre **todas** as origens de tempo (janela deslizante), calculada com FFT, com custo $O(T\log T)$ no número de quadros $T$.
+```math
+D = \frac{1}{d} \int_0^{\infty} C(\tau)\, d\tau
+```
+
+Em ambos os casos, $`d`$ é a dimensionalidade do sistema e a média é feita sobre todas as partículas e sobre **todas** as origens de tempo (janela deslizante), calculada com FFT, com custo $`O(T \log T)`$ no número de quadros $`T`$.
 
 #### Protocolo recomendado
 
 1. **Equilibrar** com Langevin (NVT) na temperatura desejada.
 2. **Produzir em NVE** (Velocity Verlet), para que a dinâmica seja newtoniana. O atrito do termostato altera os coeficientes de transporte; por isso `diffusion_coefficient()` emite um aviso quando recebe uma trajetória NVT.
-3. **Salvar posições e velocidades** com `save_trajectory_every` e `save_velocities=True`. O espaçamento entre quadros deve ser pequeno o suficiente para que nenhuma partícula se desloque mais que cerca de $L/4$ entre dois quadros e para resolver o decaimento da VACF (para o líquido LJ, $\leq 0{,}04$).
+3. **Salvar posições e velocidades** com `save_trajectory_every` e `save_velocities=True`. O espaçamento entre quadros deve ser pequeno o suficiente para que nenhuma partícula se desloque mais que cerca de $`L/4`$ entre dois quadros e para resolver o decaimento da VACF (para o líquido LJ, $`\leq 0{,}04`$).
 4. **Escolher a janela** de ajuste (regime linear do MSD, platô da integral de Green-Kubo) inspecionando os gráficos.
 
 ```python
@@ -617,46 +603,50 @@ t, vacf = velocity_autocorrelation(result, max_lag=500, normalize=True)
 
 ![Difusão do líquido de Lennard-Jones](docs/diffusion_lj.png)
 
-*Líquido de Lennard-Jones ($N=216$, $\rho^*=0{,}8$, $\langle T^*\rangle=0{,}981$, $r_c=2{,}5\sigma$, 50 000 passos de produção NVE, $t^*=200$). À esquerda, o MSD com a janela de ajuste; no centro, a VACF normalizada, com o lobo negativo causado pelo efeito de gaiola; à direita, a integral de Green-Kubo, cujo platô coincide com o valor do MSD.*
+*Líquido de Lennard-Jones ($`N=216`$, $`\rho^*=0{,}8`$, $`\langle T^*\rangle=0{,}981`$, $`r_c=2{,}5\,\sigma`$, 50 000 passos de produção NVE, $`t^*=200`$). À esquerda, o MSD com a janela de ajuste; no centro, a VACF normalizada, com o lobo negativo causado pelo efeito de gaiola; à direita, a integral de Green-Kubo, cujo platô coincide com o valor do MSD.*
 
 Resultado desse exemplo (`examples/06_diffusion.py`):
 
-| Método | $D^*$ |
+| Método | $`D^*`$ |
 | --- | --- |
-| Einstein (MSD) | $0{,}0626 \pm 0{,}0010$ |
-| Green-Kubo (VACF) | $0{,}0622 \pm 0{,}0009$ |
+| Einstein (MSD) | $`0{,}0626 \pm 0{,}0010`$ |
+| Green-Kubo (VACF) | $`0{,}0622 \pm 0{,}0009`$ |
 
 As incertezas são o erro padrão da média sobre as partículas, tratadas como réplicas independentes. Esse critério ignora correlações coletivas e tende a ser otimista; ele não substitui uma análise com várias trajetórias independentes.
 
 #### Validação analítica
 
-Para partículas livres com atrito de Langevin ($m=1$), as três grandezas têm solução exata:
+Para partículas livres com atrito de Langevin ($`m=1`$), as três grandezas têm solução exata:
 
-$$
-\begin{aligned}
-D &= \frac{k_B T}{\gamma}, \\
-\frac{C(t)}{C(0)} &= e^{-\gamma t}, \\
-\mathrm{MSD}(t) &= 2dD\left[t-\frac{1-e^{-\gamma t}}{\gamma}\right].
-\end{aligned}
-$$
+```math
+D = \frac{k_B T}{\gamma}
+```
 
-O exemplo `examples/07_free_brownian_validation.py` usa `IdealGas` com Langevin BAOAB ($T^*=1$, $\gamma=1$) e recupera esses resultados:
+```math
+\frac{C(t)}{C(0)} = e^{-\gamma t}
+```
+
+```math
+\mathrm{MSD}(t) = 2dD \left[ t - \frac{1 - e^{-\gamma t}}{\gamma} \right]
+```
+
+O exemplo `examples/07_free_brownian_validation.py` usa `IdealGas` com Langevin BAOAB ($`T^*=1`$, $`\gamma=1`$) e recupera esses resultados:
 
 | Grandeza | Exato | MDkit |
 | --- | --- | --- |
-| $D^*$ (Einstein) | 1,000 | $0{,}976 \pm 0{,}018$ |
-| $D^*$ (Green-Kubo) | 1,000 | $0{,}971 \pm 0{,}017$ |
+| $`D^*`$ (Einstein) | 1,000 | $`0{,}976 \pm 0{,}018`$ |
+| $`D^*`$ (Green-Kubo) | 1,000 | $`0{,}971 \pm 0{,}017`$ |
 
 ![Validação com movimento browniano livre](docs/free_brownian_validation.png)
 
-Dois testes adicionais são exatos, sem tolerância estatística: partículas livres em NVE têm $\mathrm{MSD}(t)=\langle v^2\rangle t^2$ e VACF constante, mesmo depois de atravessar a caixa periódica várias vezes, o que valida a reconstrução das posições não embrulhadas.
+Dois testes adicionais são exatos, sem tolerância estatística: partículas livres em NVE têm $`\mathrm{MSD}(t)=\langle v^2\rangle t^2`$ e VACF constante, mesmo depois de atravessar a caixa periódica várias vezes, o que valida a reconstrução das posições não embrulhadas.
 
 #### Cuidados na interpretação
 
 - **Centro de massa.** Em Langevin, o ruído independente em cada partícula faz o centro de massa difundir. `remove_com=True` (padrão) subtrai esse deslocamento; em NVE com momento total nulo, a opção não tem efeito.
-- **Efeito de tamanho finito.** $D$ depende do tamanho da caixa (em 3D, a correção de Yeh-Hummer cresce com $1/L$). Nenhuma correção é aplicada.
-- **Janela.** O resultado depende da janela escolhida. `diffusion_from_msd()` avisa quando o MSD não é linear na janela (razão entre as inclinações das duas metades fora de $[0{,}8;\,1{,}25]$).
-- **Memória.** Todos os quadros ficam em memória: $T\times N\times d\times 8$ bytes para posições e o mesmo para velocidades. Salvar também a trajetória não embrulhada requer memória adicional equivalente à trajetória de posições.
+- **Efeito de tamanho finito.** $`D`$ depende do tamanho da caixa (em 3D, a correção de Yeh-Hummer cresce com $`1/L`$). Nenhuma correção é aplicada.
+- **Janela.** O resultado depende da janela escolhida. `diffusion_from_msd()` avisa quando o MSD não é linear na janela (razão entre as inclinações das duas metades fora de $`[0{,}8;\ 1{,}25]`$).
+- **Memória.** Todos os quadros ficam em memória: $`T \times N \times d \times 8`$ bytes para posições e o mesmo para velocidades. Salvar também a trajetória não embrulhada requer memória adicional equivalente à trajetória de posições.
 
 A reconstrução posterior a partir de quadros embrulhados pode falhar quando uma partícula atravessa mais de meia caixa entre dois quadros salvos. Para evitar essa ambiguidade, `SimulationEngine.run()` agora oferece `save_unwrapped_trajectory=True`. Nesse modo, o motor acumula os deslocamentos a cada passo de integração e salva as posições contínuas nos mesmos instantes da trajetória convencional:
 
@@ -670,11 +660,11 @@ result = engine.run(
 time, msd = mean_squared_displacement(result)  # usa automaticamente a trajetória contínua
 ```
 
-A condição passa a ser que o deslocamento real por passo de integração seja menor que $L/2$; passos que violem essa condição não podem ser desembrulhados de forma inequívoca por uma convenção de imagem mínima. Em NPT, uma proposta de volume aceita também aplica o mesmo escalonamento afim às coordenadas contínuas. A nova matriz é salva em `.npz` e arquivos antigos continuam compatíveis.
+A condição passa a ser que o deslocamento real por passo de integração seja menor que $`L/2`$; passos que violem essa condição não podem ser desembrulhados de forma inequívoca por uma convenção de imagem mínima. Em NPT, uma proposta de volume aceita também aplica o mesmo escalonamento afim às coordenadas contínuas. A nova matriz é salva em `.npz` e arquivos antigos continuam compatíveis.
 
 ### 4.7. Lista de Vizinhos de Verlet (opcional)
 
-Os potenciais de Lennard-Jones, Coulomb e Morse aceitam `neighbor_skin`, que ativa uma lista de pares com distância menor que $r_{c,\max}+\text{skin}$. A lista só é reconstruída quando alguma partícula se desloca mais que $\text{skin}/2$ desde a última construção. Cada potencial continua aplicando seu próprio raio de corte e suas próprias exclusões.
+Os potenciais de Lennard-Jones, Coulomb e Morse aceitam `neighbor_skin`, que ativa uma lista de pares com distância menor que $`r_{c,\max} + \text{skin}`$. A lista só é reconstruída quando alguma partícula se desloca mais que $`\text{skin}/2`$ desde a última construção. Cada potencial continua aplicando seu próprio raio de corte e suas próprias exclusões.
 
 Uma lista pode ser criada automaticamente para um único potencial:
 
@@ -693,23 +683,23 @@ potential = LennardJones(cutoff=2.5, neighbor_list=shared) + Coulomb(
 )
 ```
 
-A lista compartilhada é reconstruída uma única vez e fornece os pares candidatos a todos os potenciais que a utilizam. Os resultados são equivalentes à avaliação completa, salvo diferenças numéricas de arredondamento decorrentes da ordem de soma. A construção usa células periódicas: em distribuições homogêneas, o trabalho acompanha aproximadamente $N$ mais o número de pares candidatos, em vez de calcular todas as $N(N-1)/2$ distâncias. A complexidade pode voltar a ser quadrática em células muito densas ou sistemas extremamente concentrados. Exige corte físico finito e $r_{c,\max}+\text{skin}\leq L/2$. A lista é uma estrutura de candidatos: exclusões topológicas e cortes específicos continuam sendo aplicados por cada potencial.
+A lista compartilhada é reconstruída uma única vez e fornece os pares candidatos a todos os potenciais que a utilizam. Os resultados são equivalentes à avaliação completa, salvo diferenças numéricas de arredondamento decorrentes da ordem de soma. A construção usa células periódicas: em distribuições homogêneas, o trabalho acompanha aproximadamente $`N`$ mais o número de pares candidatos, em vez de calcular todas as $`N(N-1)/2`$ distâncias. A complexidade pode voltar a ser quadrática em células muito densas ou sistemas extremamente concentrados. Exige corte físico finito e $`r_{c,\max} + \text{skin} \leq L/2`$. A lista é uma estrutura de candidatos: exclusões topológicas e cortes específicos continuam sendo aplicados por cada potencial.
 
-O caminho de avaliação completa dos potenciais continua disponível e permanece $O(N^2)$. Para obter o benefício das células, configure `neighbor_skin` ou compartilhe uma instância de `VerletNeighborList`. As exclusões do Lennard-Jones também são filtradas por chaves de pares, sem criar uma segunda matriz booleana $N\times N$ durante a avaliação com lista.
+O caminho de avaliação completa dos potenciais continua disponível e permanece $`O(N^2)`$. Para obter o benefício das células, configure `neighbor_skin` ou compartilhe uma instância de `VerletNeighborList`. As exclusões do Lennard-Jones também são filtradas por chaves de pares, sem criar uma segunda matriz booleana $`N \times N`$ durante a avaliação com lista.
 
 #### Deslocamento de força no Lennard-Jones
 
-Por padrão, `LennardJones` preserva o deslocamento apenas da energia (`shift=True`), que torna $U(r_c)=0$, mas deixa uma descontinuidade na força. A opção `force_shift=True` também corrige a inclinação no corte:
+Por padrão, `LennardJones` preserva o deslocamento apenas da energia (`shift=True`), que torna $`U(r_c)=0`$, mas deixa uma descontinuidade na força. A opção `force_shift=True` também corrige a inclinação no corte:
 
-$$
-\begin{aligned}
-U_{fs}(r) &= U(r)-U(r_c)+(r-r_c)F(r_c), \\
-F_{fs}(r) &= F(r)-F(r_c).
-\end{aligned}
-$$
+```math
+U_{fs}(r) = U(r) - U(r_c) + (r - r_c)\, F(r_c)
+```
 
-Assim, energia e força tendem continuamente a zero quando $r\to r_c$. A opção requer corte finito e tem precedência sobre `shift`; o padrão anterior não muda. As funções de correção de cauda ainda não são válidas para esse potencial modificado e geram `ValueError` quando chamadas com `force_shift=True`.
+```math
+F_{fs}(r) = F(r) - F(r_c)
+```
 
+Assim, energia e força tendem continuamente a zero quando $`r \to r_c`$. A opção requer corte finito e tem precedência sobre `shift`; o padrão anterior não muda. As funções de correção de cauda ainda não são válidas para esse potencial modificado e geram `ValueError` quando chamadas com `force_shift=True`.
 
 ### 4.8. Partículas Ligadas e Potencial Harmônico
 
@@ -717,14 +707,17 @@ A partir da versão 0.5.0, o MDkit separa dois conceitos: a **topologia** diz *q
 
 O potencial harmônico entre duas partículas ligadas, a força e a contribuição ao virial são:
 
-$$
-\begin{aligned}
-U(r) &= \frac12 k\,(r-r_0)^2, \\
-\mathbf F_{ij} &= -k\,(r-r_0)\,\hat{\mathbf r}_{ij}, \\
-W &= \sum_{\text{ligações}}\mathbf r_{ij}\cdot\mathbf F_{ij}
-   = -\sum_{\text{ligações}} k\,(r-r_0)\,r.
-\end{aligned}
-$$
+```math
+U(r) = \tfrac{1}{2}\, k \,(r - r_0)^2
+```
+
+```math
+\mathbf{F}_{ij} = -k \,(r - r_0)\, \hat{\mathbf{r}}_{ij}
+```
+
+```math
+W = \sum_{\text{ligações}} \mathbf{r}_{ij} \cdot \mathbf{F}_{ij} = -\sum_{\text{ligações}} k \,(r - r_0)\, r
+```
 
 #### Definindo as ligações
 
@@ -774,7 +767,13 @@ Por convenção, a ligação substitui a interação não ligada entre os pares 
 
 #### Passo temporal
 
-As ligações são as vibrações mais rápidas do sistema. Para um par com massas $m_1$ e $m_2$, $\omega=\sqrt{k/\mu}$ com $\mu=m_1m_2/(m_1+m_2)$ e, em uma cadeia longa de massas iguais, $\omega_{\max}=\sqrt{4k/m}$. O Velocity Verlet é instável para $\omega\,\Delta t>2$ e impreciso muito antes disso. `HarmonicBond.max_frequency()` calcula uma cota superior de $\omega_{\max}$, e o `SimulationEngine` emite um aviso quando $\omega_{\max}\Delta t>0{,}5$, sugerindo $\Delta t\leq 0{,}1/\omega_{\max}$. Como referência, $k=100$ ($\omega_{\max}=20$) com $\Delta t=0{,}003$ dá $\omega_{\max}\Delta t=0{,}06$.
+As ligações são as vibrações mais rápidas do sistema. Para um par com massas $`m_1`$ e $`m_2`$:
+
+```math
+\omega = \sqrt{\frac{k}{\mu}}, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}
+```
+
+Em uma cadeia longa de massas iguais, $`\omega_{\max} = \sqrt{4k/m}`$. O Velocity Verlet é instável para $`\omega\,\Delta t > 2`$ e impreciso muito antes disso. `HarmonicBond.max_frequency()` calcula uma cota superior de $`\omega_{\max}`$, e o `SimulationEngine` emite um aviso quando $`\omega_{\max}\,\Delta t > 0{,}5`$, sugerindo $`\Delta t \leq 0{,}1/\omega_{\max}`$. Como referência, $`k=100`$ ($`\omega_{\max}=20`$) com $`\Delta t=0{,}003`$ dá $`\omega_{\max}\,\Delta t = 0{,}06`$.
 
 #### Análise de moléculas
 
@@ -790,42 +789,43 @@ Essas funções tornam as moléculas inteiras seguindo as ligações através da
 
 #### Validação
 
-**Dímero.** Duas partículas de massas 1 e 3 ligadas por uma mola ($k=10$, $r_0=1$) oscilam com $\omega=\sqrt{k/\mu}=3{,}6515$. A simulação NVE (`examples/08_harmonic_dimer.py`) reproduz $r(t)=r_0+A\cos(\omega t)$ com desvio máximo de $1{,}2\times10^{-5}$ e deriva relativa de energia de $1{,}3\times10^{-5}$.
+**Dímero.** Duas partículas de massas 1 e 3 ligadas por uma mola ($`k=10`$, $`r_0=1`$) oscilam com $`\omega=\sqrt{k/\mu}=3{,}6515`$. A simulação NVE (`examples/08_harmonic_dimer.py`) reproduz $`r(t)=r_0+A\cos(\omega t)`$ com desvio máximo de $`1{,}2\times10^{-5}`$ e deriva relativa de energia de $`1{,}3\times10^{-5}`$.
 
 ![Vibração de um dímero](docs/harmonic_dimer.png)
 
-**Estatística de Boltzmann.** Em cadeias ideais (apenas ligações harmônicas, sem interação não ligada) os comprimentos de ligação são independentes, com distribuição exata $P(r)\propto r^2\exp\left[-\frac{k(r-r_0)^2}{2k_B T}\right]$. Com Langevin ($k=50$, $T^*=1$), o comprimento médio e a variância $\langle(r-r_0)^2\rangle$ coincidem com a integração numérica dessa distribuição, a $0{,}03\,\%$ e $0{,}5\,\%$, respectivamente.
+**Estatística de Boltzmann.** Em cadeias ideais (apenas ligações harmônicas, sem interação não ligada) os comprimentos de ligação são independentes, com distribuição exata:
 
-**Polímero esferas-e-molas.** O exemplo `examples/09_bead_spring_polymer.py` simula 18 cadeias de 12 contas ($\rho^*=0{,}6$, $k=100$, $r_0=1$, $T^*=1$, Langevin) com Lennard-Jones entre as contas não ligadas:
+```math
+P(r) \propto r^2 \exp\!\left[ -\frac{k\,(r - r_0)^2}{2 k_B T} \right]
+```
+
+Com Langevin ($`k=50`$, $`T^*=1`$), o comprimento médio e a variância $`\langle (r - r_0)^2 \rangle`$ coincidem com a integração numérica dessa distribuição, a $`0{,}03\,\%`$ e $`0{,}5\,\%`$, respectivamente.
+
+**Polímero esferas-e-molas.** O exemplo `examples/09_bead_spring_polymer.py` simula 18 cadeias de 12 contas ($`\rho^*=0{,}6`$, $`k=100`$, $`r_0=1`$, $`T^*=1`$, Langevin) com Lennard-Jones entre as contas não ligadas:
 
 | Grandeza | Resultado |
 | --- | --- |
-| $\langle T^*\rangle$ | 1,004 |
-| Comprimento médio da ligação | 0,998 ($r_0=1$) |
-| $\langle R_g\rangle$ (rede inicial → final) | 2,11 → 1,63 |
-| $\langle R_{ee}\rangle$ | 3,83 |
-| $\langle R_{ee}^2\rangle/\langle R_g^2\rangle$ | 5,99 |
+| $`\langle T^*\rangle`$ | 1,004 |
+| Comprimento médio da ligação | 0,998 ($`r_0=1`$) |
+| $`\langle R_g\rangle`$ (rede inicial → final) | 2,11 → 1,63 |
+| $`\langle R_{ee}\rangle`$ | 3,83 |
+| $`\langle R_{ee}^2\rangle / \langle R_g^2\rangle`$ | 5,99 |
 
-A razão $\langle R_{ee}^2\rangle/\langle R_g^2\rangle$ vale 6 para uma cadeia gaussiana ideal. O resultado é uma verificação qualitativa de uma única trajetória curta com cadeias pequenas, e não um estudo estatístico de escala.
+A razão $`\langle R_{ee}^2\rangle / \langle R_g^2\rangle`$ vale 6 para uma cadeia gaussiana ideal. O resultado é uma verificação qualitativa de uma única trajetória curta com cadeias pequenas, e não um estudo estatístico de escala.
 
 ![Polímero esferas-e-molas](docs/bead_spring_polymer.png)
 
 ### 4.9. Correções de Cauda do Lennard-Jones
 
-O truncamento em $r_c$ ignora as interações de longo alcance. Supondo $g(r)=1$ para $r>r_c$, as contribuições são (em 3D):
+O truncamento em $`r_c`$ ignora as interações de longo alcance. Supondo $`g(r)=1`$ para $`r>r_c`$, as contribuições são (em 3D):
 
-$$
-\begin{aligned}
-\frac{U_{\mathrm{cauda}}}{N}
-&= \frac{8}{3}\pi\rho\varepsilon\sigma^3
-\left[\frac13\left(\frac{\sigma}{r_c}\right)^9
--\left(\frac{\sigma}{r_c}\right)^3\right], \\
-P_{\mathrm{cauda}}
-&= \frac{16}{3}\pi\rho^2\varepsilon\sigma^3
-\left[\frac23\left(\frac{\sigma}{r_c}\right)^9
--\left(\frac{\sigma}{r_c}\right)^3\right].
-\end{aligned}
-$$
+```math
+\frac{U_{\mathrm{cauda}}}{N} = \frac{8}{3}\,\pi \rho \varepsilon \sigma^3 \left[ \frac{1}{3}\left(\frac{\sigma}{r_c}\right)^{9} - \left(\frac{\sigma}{r_c}\right)^{3} \right]
+```
+
+```math
+P_{\mathrm{cauda}} = \frac{16}{3}\,\pi \rho^2 \varepsilon \sigma^3 \left[ \frac{2}{3}\left(\frac{\sigma}{r_c}\right)^{9} - \left(\frac{\sigma}{r_c}\right)^{3} \right]
+```
 
 ```python
 lj = LennardJones(cutoff=2.5)
@@ -835,26 +835,25 @@ lj.tail_energy_per_particle(density=0.8, dim=3)    # somar à energia SEM desloc
 
 As fórmulas em 2D também estão disponíveis (`dim=2`) e foram verificadas contra integrais numéricas. As correções **não são aplicadas automaticamente**: o comportamento das simulações existentes não muda. A correção de energia vale para o potencial truncado *sem* deslocamento; a energia deslocada difere dela por uma constante por par dentro do raio de corte. A correção da pressão independe do deslocamento.
 
-
 ### 4.10. Interações Coulombianas e Potencial de Morse
 
 A versão 0.6.0 introduz dois modelos de interação par a par. O primeiro descreve a interação eletrostática entre partículas carregadas; o segundo amplia a biblioteca com um potencial anharmônico de curto alcance.
 
 #### Potencial Coulombiano
 
-A energia potencial entre duas partículas com cargas $q_i$ e $q_j$ é:
+A energia potencial entre duas partículas com cargas $`q_i`$ e $`q_j`$ é:
 
-$$
-U_{ij}(r)=k_e\frac{q_i q_j}{r}
-$$
+```math
+U_{ij}(r) = k_e \, \frac{q_i\, q_j}{r}
+```
 
 O módulo radial da força é:
 
-$$
-\left|F_{ij}(r)\right|=k_e\frac{\left|q_i q_j\right|}{r^2}
-$$
+```math
+\left| F_{ij}(r) \right| = k_e \, \frac{\left| q_i\, q_j \right|}{r^2}
+```
 
-O sinal do produto $q_i q_j$ determina o caráter da interação: cargas de mesmo sinal se repelem e cargas de sinais opostos se atraem. As cargas são armazenadas em `ParticleSystem.charges`; quando não são informadas, todas as partículas recebem carga zero.
+O sinal do produto $`q_i q_j`$ determina o caráter da interação: cargas de mesmo sinal se repelem e cargas de sinais opostos se atraem. As cargas são armazenadas em `ParticleSystem.charges`; quando não são informadas, todas as partículas recebem carga zero.
 
 ```python
 import numpy as np
@@ -879,21 +878,21 @@ engine = SimulationEngine(system, potential, dt=0.001)
 result = engine.run(steps=1000, sample_every=10)
 ```
 
-O parâmetro `shift` aceita três opções: `"none"`, que não modifica a expressão; `"energy"`, que subtrai o valor da energia no corte; e `"force"`, que também corrige a inclinação do potencial para que energia e força tendam continuamente a zero em $r_c$. Com um corte finito, o deslocamento de força é o padrão. Sem corte (`cutoff=None`), o deslocamento é desativado.
+O parâmetro `shift` aceita três opções: `"none"`, que não modifica a expressão; `"energy"`, que subtrai o valor da energia no corte; e `"force"`, que também corrige a inclinação do potencial para que energia e força tendam continuamente a zero em $`r_c`$. Com um corte finito, o deslocamento de força é o padrão. Sem corte (`cutoff=None`), o deslocamento é desativado.
 
 As interações Coulombianas omitem, por padrão, pares ligados diretamente pela topologia (`exclude_bonded=True`). Esse comportamento pode ser alterado com `exclude_bonded=False` ou ampliado com `exclusion_depth`, da mesma forma que no Lennard-Jones.
 
-**Limitação física importante:** `Coulomb` implementa uma soma direta de pares usando a imagem mínima e, opcionalmente, um corte finito. Essa classe isolada não implementa eletrostática periódica de longo alcance. `Ewald` oferece uma referência recíproca explícita e `PME` a alternativa por malha/FFT para células cúbicas 3D neutras. Desde a v0.9.5, ambos aceitam exclusões 1–2/1–3 e escalações 1–4 por correção analítica do par mínimo; PPPM, caixas não cúbicas, correções de superfície e fundo neutralizante continuam pendentes. A forma $1/r$ também é usada em sistemas 2D; nesse caso, ela representa a interação Coulombiana tridimensional restrita a um plano, e não o potencial logarítmico de um campo estritamente bidimensional. A constante `coulomb_constant` e as cargas precisam ser expressas em um sistema de unidades consistente; o valor padrão 1 é uma convenção reduzida, não uma conversão automática para unidades SI.
+**Limitação física importante:** `Coulomb` implementa uma soma direta de pares usando a imagem mínima e, opcionalmente, um corte finito. Essa classe isolada não implementa eletrostática periódica de longo alcance. `Ewald` oferece uma referência recíproca explícita e `PME` a alternativa por malha/FFT para células cúbicas 3D neutras. Desde a v0.9.5, ambos aceitam exclusões 1–2/1–3 e escalações 1–4 por correção analítica do par mínimo; PPPM, caixas não cúbicas, correções de superfície e fundo neutralizante continuam pendentes. A forma $`1/r`$ também é usada em sistemas 2D; nesse caso, ela representa a interação Coulombiana tridimensional restrita a um plano, e não o potencial logarítmico de um campo estritamente bidimensional. A constante `coulomb_constant` e as cargas precisam ser expressas em um sistema de unidades consistente; o valor padrão 1 é uma convenção reduzida, não uma conversão automática para unidades SI.
 
 #### Potencial de Morse
 
 O potencial de Morse é uma alternativa anharmônica ao potencial harmônico:
 
-$$
-U(r)=D_e\left[1-e^{-a(r-r_e)}\right]^2-D_e
-$$
+```math
+U(r) = D_e \left[ 1 - e^{-a\,(r - r_e)} \right]^2 - D_e
+```
 
-Em que $D_e$ é a profundidade do poço, $a$ controla sua largura e $r_e$ é a distância de equilíbrio. Ao contrário do potencial harmônico, a energia de Morse se aproxima de zero quando a distância aumenta, permitindo representar qualitativamente o enfraquecimento e a dissociação de uma interação.
+Em que $`D_e`$ é a profundidade do poço, $`a`$ controla sua largura e $`r_e`$ é a distância de equilíbrio. Ao contrário do potencial harmônico, a energia de Morse se aproxima de zero quando a distância aumenta, permitindo representar qualitativamente o enfraquecimento e a dissociação de uma interação.
 
 ```python
 from mdkit import Morse
@@ -969,7 +968,7 @@ Para Lennard-Jones e Coulomb direto, os fatores atuam diretamente na contribuiç
 
 ### Viscosidade e condutividade térmica
 
-As funções `viscosity_from_stress()` e `thermal_conductivity_from_heat_flux()` calculam autocorrelações por FFT e integrais Green–Kubo cumulativas. A viscosidade recebe o tensor de tensão microscópico intensivo; a condutividade recebe a corrente de calor total extensiva e aplica o prefator $1/(k_B T^2 V)$. O MDkit ainda não constrói esses observáveis automaticamente a partir de todas as classes de potencial.
+As funções `viscosity_from_stress()` e `thermal_conductivity_from_heat_flux()` calculam autocorrelações por FFT e integrais Green–Kubo cumulativas. A viscosidade recebe o tensor de tensão microscópico intensivo; a condutividade recebe a corrente de calor total extensiva e aplica o prefator $`1/(k_B T^2 V)`$. O MDkit ainda não constrói esses observáveis automaticamente a partir de todas as classes de potencial.
 
 ```python
 from mdkit import viscosity_from_stress, thermal_conductivity_from_heat_flux
@@ -1002,7 +1001,7 @@ Use `open_streaming_trajectory("results/production.npy")` para reabrir os arquiv
 
 ### Avaliação direta em blocos
 
-`LennardJones` e `Coulomb` agora têm `block_size` (padrão 256). Sem lista de vizinhos, os pares são gerados em blocos da matriz triangular superior, reduzindo a memória temporária de $O(N^2)$ para aproximadamente $O(BN)$, onde $B$ é o tamanho do bloco. O tempo continua quadrático. Para interações com corte, a `VerletNeighborList` continua sendo a opção de aceleração preferencial.
+`LennardJones` e `Coulomb` agora têm `block_size` (padrão 256). Sem lista de vizinhos, os pares são gerados em blocos da matriz triangular superior, reduzindo a memória temporária de $`O(N^2)`$ para aproximadamente $`O(BN)`$, onde $`B`$ é o tamanho do bloco. O tempo continua quadrático. Para interações com corte, a `VerletNeighborList` continua sendo a opção de aceleração preferencial.
 
 ---
 
@@ -1041,7 +1040,19 @@ bonded = HarmonicBond(k=300.0, r0=1.0) + HarmonicAngle() \
          + PeriodicTorsion() + HarmonicImproper()
 ```
 
-A forma periódica própria é $U(\phi)=k_\phi[1+\cos(n\phi-\delta)]$; a forma imprópria é $U(\phi)=\frac12 k_\phi\,\mathrm{wrap}(\phi-\phi_0)^2$. Cada termo pode receber parâmetros por item na topologia, ou usar um valor padrão do potencial. Os termos torsionais exigem coordenadas 3D e não substituem ainda um conjunto completo de parâmetros biomoleculares.
+A forma periódica própria é:
+
+```math
+U(\phi) = k_\phi \left[ 1 + \cos(n\phi - \delta) \right]
+```
+
+E a forma imprópria é:
+
+```math
+U(\phi) = \tfrac{1}{2}\, k_\phi \, \mathrm{wrap}(\phi - \phi_0)^2
+```
+
+Cada termo pode receber parâmetros por item na topologia, ou usar um valor padrão do potencial. Os termos torsionais exigem coordenadas 3D e não substituem ainda um conjunto completo de parâmetros biomoleculares.
 
 ### Tipos atômicos e campo de força inicial
 
@@ -1055,7 +1066,13 @@ force_field = ForceField([
 lj = force_field.assign(system, ["C", "O", "C", "O"], cutoff=2.5)
 ```
 
-`assign()` atualiza massa e carga do sistema e retorna um `LennardJones` heterogêneo. A regra padrão é Lorentz–Berthelot ($\sigma_{ij}=(\sigma_i+\sigma_j)/2$, $\epsilon_{ij}=\sqrt{\epsilon_i\epsilon_j}$); a regra geométrica também está disponível. Ligações, ângulos e torsões continuam sendo configurados explicitamente na topologia. A classe `ForceField` não é ainda um leitor de CHARMM, AMBER ou OPLS.
+`assign()` atualiza massa e carga do sistema e retorna um `LennardJones` heterogêneo. A regra padrão é Lorentz–Berthelot:
+
+```math
+\sigma_{ij} = \frac{\sigma_i + \sigma_j}{2}, \qquad \epsilon_{ij} = \sqrt{\epsilon_i\, \epsilon_j}
+```
+
+A regra geométrica também está disponível. Ligações, ângulos e torsões continuam sendo configurados explicitamente na topologia. A classe `ForceField` não é ainda um leitor de CHARMM, AMBER ou OPLS.
 
 ### Ensemble NPT
 
@@ -1073,7 +1090,7 @@ result = engine.run(10000, sample_every=25)
 print(result.volumes)  # volume instantâneo em cada amostra
 ```
 
-A implementação é isotrópica e não controla independentemente os componentes do tensor de pressão. As propostas de volume são feitas em $\ln V$, com escalonamento homogêneo das coordenadas; as velocidades são preservadas durante a tentativa Monte Carlo.
+A implementação é isotrópica e não controla independentemente os componentes do tensor de pressão. As propostas de volume são feitas em $`\ln V`$, com escalonamento homogêneo das coordenadas; as velocidades são preservadas durante a tentativa Monte Carlo.
 
 ### Conversão de unidades
 
@@ -1169,10 +1186,10 @@ O MDkit utiliza `pytest` para executar testes automatizados que verificam os pri
 
 | Categoria | Verificação |
 | --- | --- |
-| Potencial | Mínimo do potencial em $r=2^{1/6}\sigma$. |
-| Energia | Condição $U(\sigma)=0$ e energia analítica de dois corpos. |
+| Potencial | Mínimo do potencial em $`r=2^{1/6}\sigma`$. |
+| Energia | Condição $`U(\sigma)=0`$ e energia analítica de dois corpos. |
 | Forças | Comparação com diferenças finitas centrais da energia, incluindo o Lennard-Jones com deslocamento de força. |
-| Virial | Comparação com $-dU/d\ln(\lambda)$ durante escalonamento uniforme da caixa. |
+| Virial | Comparação com $`-dU/d\ln\lambda`$ durante escalonamento uniforme da caixa. |
 | Terceira Lei de Newton | Força resultante total igual a zero. |
 | Condições periódicas | Interações entre partículas através das fronteiras periódicas. |
 | Ensemble NVE | Conservação da energia e do momento linear. |
@@ -1184,7 +1201,7 @@ O MDkit utiliza `pytest` para executar testes automatizados que verificam os pri
 | Pares topológicos 1–4 | Distância no grafo, exclusões 1–2/1–3 e escala de energia/força 1–4 em LJ/Coulomb; correções analíticas equivalentes em Ewald/PME, incluindo virial. |
 | Transporte coletivo | Autocorrelação por FFT e curvas Green–Kubo para tensão e corrente de calor. |
 | Trajetória em fluxo | Escrita `.npy` incremental, arrays memmap, tempos, validação do sidecar, rejeição de arquivos incompletos e análise MSD/VACF diretamente dos arrays mapeados. |
-| Avaliação em blocos | Equivalência de energia, forças e virial com lista de vizinhos e avaliação direta.
+| Avaliação em blocos | Equivalência de energia, forças e virial com lista de vizinhos e avaliação direta. |
 | Ângulos e torsões | Forças de ângulo, torsão própria e impropriedade contra diferenças finitas. |
 | Morse ligado | Energia mínima, forças analíticas e parâmetros por ligação. |
 | Tipos atômicos | Mistura de Lennard-Jones heterogêneo, massas/cargas e caminho com lista de vizinhos. |
@@ -1194,22 +1211,22 @@ O MDkit utiliza `pytest` para executar testes automatizados que verificam os pri
 | Comparação | Mesmas condições iniciais para todos os integradores e consistência das métricas retornadas. |
 | Reversibilidade | Verificação da reversibilidade temporal. |
 | Posições não embrulhadas | Reconstrução a partir de quadros embrulhados e acumulação a cada passo, incluindo cruzamentos múltiplos entre quadros salvos e persistência em `.npz`. |
-| MSD | Concordância entre o algoritmo FFT e o cálculo direto; $\mathrm{MSD}(t)=\langle v^2\rangle t^2$ exato para partículas livres. |
-| VACF | VACF constante para partículas livres e normalização em $C(0)$. |
-| Difusão (analítica) | Movimento browniano livre: $D=k_B T/\gamma$, $C(t)/C(0)=e^{-\gamma t}$ e MSD analítico, pelas rotas de Einstein e de Green-Kubo. |
+| MSD | Concordância entre o algoritmo FFT e o cálculo direto; $`\mathrm{MSD}(t)=\langle v^2\rangle t^2`$ exato para partículas livres. |
+| VACF | VACF constante para partículas livres e normalização em $`C(0)`$. |
+| Difusão (analítica) | Movimento browniano livre: $`D=k_B T/\gamma`$, $`C(t)/C(0)=e^{-\gamma t}`$ e MSD analítico, pelas rotas de Einstein e de Green-Kubo. |
 | Difusão (líquido) | Concordância entre MSD e Green-Kubo em um líquido de Lennard-Jones em NVE e presença do lobo negativo da VACF. |
 | Lista de vizinhos | Pares candidatos idênticos à busca exaustiva em 2D/3D, periodicidade, ausência de duplicatas e ausência de matriz global de distâncias; energia, virial e forças contra a busca completa. |
 | Topologia | Validação das ligações, exclusões por distância no grafo, moléculas, cópia independente e persistência. |
-| Potencial harmônico | Energia e forças analíticas, forças contra diferenças finitas através das fronteiras periódicas, virial contra $-dU/d\ln\lambda$, terceira lei de Newton. |
-| Dinâmica de ligações | Período de vibração de um dímero com massas diferentes, $\omega=\sqrt{k/\mu}$, e conservação de energia. |
-| Estatística de ligações | Média e variância do comprimento de ligação contra a distribuição de Boltzmann $r^2 e^{-\frac{k(r-r_0)^2}{2T}}$ em cadeias ideais. |
+| Potencial harmônico | Energia e forças analíticas, forças contra diferenças finitas através das fronteiras periódicas, virial contra $`-dU/d\ln\lambda`$, terceira lei de Newton. |
+| Dinâmica de ligações | Período de vibração de um dímero com massas diferentes, $`\omega=\sqrt{k/\mu}`$, e conservação de energia. |
+| Estatística de ligações | Média e variância do comprimento de ligação contra a distribuição de Boltzmann $`r^2 e^{-k(r-r_0)^2/(2T)}`$ em cadeias ideais. |
 | Ligações e Lennard-Jones | Soma de potenciais, exclusão de pares ligados (1-2 e 1-3), lista de vizinhos idêntica à avaliação completa com exclusões e invalidação de caches quando a topologia muda. |
 | Compatibilidade | Sistemas ligados com Euler-Cromer, Verlet, Leapfrog, Velocity Verlet e Langevin; os integradores de segunda ordem coincidem; sistemas sem ligações inalterados; potenciais próprios (sem herdar de `Potential`) continuam funcionando. |
-| Análise molecular | Cadeia reta atravessando a fronteira: $R_g=a\sqrt{(n^2-1)/12}$ e $R_{ee}=(n-1)a$; `nan` para anéis e ramificações. |
+| Análise molecular | Cadeia reta atravessando a fronteira: $`R_g=a\sqrt{(n^2-1)/12}`$ e $`R_{ee}=(n-1)a`$; `nan` para anéis e ramificações. |
 | Correções de cauda | Fórmulas 2D e 3D contra integrais numéricas. |
-| Passo temporal | Redução das flutuações de energia aproximadamente proporcional a $\Delta t^2$ quando o passo é reduzido pela metade. |
-| Distribuição radial | Comportamento próximo de $g(r)=1$ para gás ideal em 2D e 3D. |
-| Estrutura de líquidos | Verificação da organização estrutural de um fluido de Lennard-Jones em $\rho^*=0.8$. |
+| Passo temporal | Redução das flutuações de energia aproximadamente proporcional a $`\Delta t^2`$ quando o passo é reduzido pela metade. |
+| Distribuição radial | Comportamento próximo de $`g(r)=1`$ para gás ideal em 2D e 3D. |
+| Estrutura de líquidos | Verificação da organização estrutural de um fluido de Lennard-Jones em $`\rho^*=0.8`$. |
 | Reprodutibilidade | Comparação de resultados com sementes aleatórias fixas. |
 | Entrada e saída | Verificação da integridade dos dados após exportação e carregamento. |
 
@@ -1274,9 +1291,9 @@ A versão `1.0.0` declara estável a API pública documentada neste repositório
 | Construção da lista de vizinhos | A construção por células periódicas da v0.7.0 foi mantida; esta versão não introduz outra estrutura espacial. Células densas ainda podem gerar muitos candidatos. |
 | Exclusões topológicas | Mantidas as chaves lineares; avaliação LJ/Coulomb direta em blocos; correções 1–2/1–3 e 1–4 também aplicadas a Ewald/PME. |
 | Continuidade no corte LJ | `force_shift=True` torna energia e força contínuas; os testes cobrem também parâmetros heterogêneos por partícula. |
-| MSD e trajetórias embrulhadas | A trajetória contínua acumula deslocamentos a cada passo e acompanha o escalonamento afim em movimentos NPT aceitos. O deslocamento por passo ainda precisa ser menor que $L/2$. |
+| MSD e trajetórias embrulhadas | A trajetória contínua acumula deslocamentos a cada passo e acompanha o escalonamento afim em movimentos NPT aceitos. O deslocamento por passo ainda precisa ser menor que $`L/2`$. |
 | Ewald, PME e PPPM | PME por malha e FFT para caixas cúbicas 3D neutras; correções topológicas analíticas disponíveis; PPPM e variantes avançadas permanecem pendentes. |
-| Ensemble NPT | Barostato Monte Carlo isotrópico com propostas de volume em $\ln V$; não há barostato anisotrópico. |
+| Ensemble NPT | Barostato Monte Carlo isotrópico com propostas de volume em $`\ln V`$; não há barostato anisotrópico. |
 | Nosé–Hoover | Termostato de cadeia única implementado; cadeias estendidas permanecem pendentes. |
 | Ângulos e diedros | Ângulo harmônico, torsão própria periódica e torsão imprópria harmônica implementados. |
 | Morse por ligação | `MorseBond` utiliza parâmetros armazenados individualmente na `Topology`; não há formação/ruptura dinâmica. |
@@ -1284,9 +1301,9 @@ A versão `1.0.0` declara estável a API pública documentada neste repositório
 | Conversão de unidades | `UnitSystem` oferece conversões explícitas entre escalas definidas e SI, incluindo sistemas LJ e atômicos. |
 | Transporte coletivo e fluxo | Integrais Green–Kubo de viscosidade e condutividade térmica implementadas para observáveis fornecidos pelo usuário; amostragem automática e análise em fluxo da dinâmica permanecem pendentes. |
 
-- **Complexidade computacional:** a avaliação direta de LJ e Coulomb continua $O(N^2)$, mas agora usa blocos para reduzir o pico de memória temporária de $O(N^2)$ para aproximadamente $O(BN)$. A `VerletNeighborList` reduz os candidatos para potenciais de alcance finito em sistemas homogêneos. PME usa FFT 3D, mas ainda envolve atribuição e interpolação em malha.
+- **Complexidade computacional:** a avaliação direta de LJ e Coulomb continua $`O(N^2)`$, mas agora usa blocos para reduzir o pico de memória temporária de $`O(N^2)`$ para aproximadamente $`O(BN)`$. A `VerletNeighborList` reduz os candidatos para potenciais de alcance finito em sistemas homogêneos. PME usa FFT 3D, mas ainda envolve atribuição e interpolação em malha.
 - **Eletrostática de longo alcance:** `Ewald` permanece como referência direta e `PME` usa atribuição B-spline de quarta ordem e FFT. Ambos exigem atualmente sistemas 3D cúbicos e neutros. As exceções 1–2/1–3 e escalas 1–4 são aplicadas por correção analítica do par periódico completo, mas não há PME triclinico, fundo neutralizante ou correção de superfície. Convergir conjuntamente `alpha`, `real_cutoff` e a resolução de malha é obrigatório.
-- **Ensemble NPT:** `MonteCarloBarostat` implementa propostas isotrópicas de volume em $\ln V$ e critério de Metropolis, acopladas a uma dinâmica NVT. Não há barostato anisotrópico, controle de tensões direcionais, células triclinicas, dinâmica de caixa flexível ou ensemble NPH. O tamanho do passo de volume e a frequência de propostas precisam ser testados para cada sistema.
+- **Ensemble NPT:** `MonteCarloBarostat` implementa propostas isotrópicas de volume em $`\ln V`$ e critério de Metropolis, acopladas a uma dinâmica NVT. Não há barostato anisotrópico, controle de tensões direcionais, células triclinicas, dinâmica de caixa flexível ou ensemble NPH. O tamanho do passo de volume e a frequência de propostas precisam ser testados para cada sistema.
 - **Termostatos:** `LangevinBAOAB` e `NoseHoover` (cadeia de comprimento 1) estão disponíveis. O Nosé–Hoover de cadeia única pode não ser ergódico em sistemas pequenos ou quase harmônicos; cadeias Nosé–Hoover e comparação estatística dedicada de termostatos estocásticos ainda não estão implementadas.
 - **Interações ligadas:** estão implementados `HarmonicBond`, `MorseBond`, `HarmonicAngle`, `PeriodicTorsion` e `HarmonicImproper`. Não há restrições geométricas (SHAKE/RATTLE), moléculas rígidas, potenciais Urey–Bradley, Ryckaert–Bellemans, CMAP, ligações reativas ou otimização de múltiplos termos torsionais por tipo.
 - **Morse associado à topologia:** `MorseBond` usa parâmetros `r0`, `morse_depth` e `morse_alpha` armazenados por ligação. O potencial não cria nem rompe ligações; a conectividade permanece fixa.
