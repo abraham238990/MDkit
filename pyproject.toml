@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdkit"
+version = "1.0.0"
+description = "A modular Python toolkit for classical molecular dynamics simulations."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Abraham Contreras" }]
+keywords = [
+    "molecular dynamics",
+    "Lennard-Jones",
+    "computational physics",
+    "simulation",
+    "numerical integration",
+    "Langevin dynamics",
+    "canonical ensemble",
+    "NVT",
+    "harmonic bonds",
+    "bead-spring polymers",
+    "Coulomb interactions",
+    "electrostatics",
+    "Morse potential",
+    "diffusion coefficient",
+    "mean squared displacement",
+    "scientific Python",
+    "cell lists",
+    "force-shifted Lennard-Jones",
+    "unwrapped trajectories",
+    "particle mesh ewald",
+    "green kubo transport",
+    "topological Ewald exceptions",
+    "streaming trajectory analysis",
+    "streaming trajectories",
+    "Ewald summation",
+    "harmonic angles",
+    "periodic torsions",
+    "NPT ensemble",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.urls]
+Homepage = "https://github.com/abraham238990/MDkit"
+Repository = "https://github.com/abraham238990/MDkit"
+Issues = "https://github.com/abraham238990/MDkit/issues"
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "ruff>=0.4", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
