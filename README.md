@@ -1,4 +1,4 @@
-# MDkit — Classical Molecular Dynamics in Python
+# MDkit : Classical Molecular Dynamics in Python
 
 **Autor:** Abraham Contreras
 
