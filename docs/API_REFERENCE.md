@@ -11,9 +11,9 @@ its corresponding subpackages (`mdkit.system`, `mdkit.potentials`,
 Unless a different convention is explicitly supplied by the user, simulation
 quantities use reduced Lennard-Jones units:
 
-\[
+$$
 \varepsilon = \sigma = m = k_B = 1.
-\]
+$$
 
 The code does not attach dimensional units to individual parameters. All
 masses, lengths, energies, charges, temperatures, times and electrostatic
