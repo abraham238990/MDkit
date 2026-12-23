@@ -1,0 +1,527 @@
+{
+  "mdkit_version": "1.3.0",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "note": "Timing values depend on the local CPU and FFT implementation. Convergence comparisons use direct Ewald as the reference.",
+  "cases": [
+    {
+      "geometry": "orthorhombic",
+      "box_matrix": [
+        [
+          12.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          10.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          11.0
+        ]
+      ],
+      "n_particles": 8,
+      "total_charge": 0.0,
+      "minimum_image_radius": 5.0,
+      "reference": {
+        "method": "direct Ewald",
+        "alpha": 0.35,
+        "real_cutoff": 4.2,
+        "kmax": 10,
+        "energy": -0.6591972011970768,
+        "virial": -0.649048217225852,
+        "runtime_seconds": 0.03773515399996086
+      },
+      "mesh_sweep": [
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            24,
+            24,
+            24
+          ],
+          "energy": -0.659196307073614,
+          "energy_abs_error": 8.941234628245809e-07,
+          "force_rms_error": 8.176296451754267e-06,
+          "virial_difference": 7.3340513195852e-07,
+          "runtime_seconds": 0.0190530669999589
+        },
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            32,
+            32,
+            32
+          ],
+          "energy": -0.6591957338700476,
+          "energy_abs_error": 1.4673270292142604e-06,
+          "force_rms_error": 3.3287938657090092e-06,
+          "virial_difference": -7.894556584120416e-06,
+          "runtime_seconds": 0.019028027999979713
+        },
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            40,
+            40,
+            40
+          ],
+          "energy": -0.6591974870614392,
+          "energy_abs_error": 2.858643624037427e-07,
+          "force_rms_error": 1.7198597938028553e-06,
+          "virial_difference": 1.1509134371090468e-06,
+          "runtime_seconds": 0.11393229800000881
+        },
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            48,
+            48,
+            48
+          ],
+          "energy": -0.6591974724268495,
+          "energy_abs_error": 2.712297726414903e-07,
+          "force_rms_error": 8.305104855896698e-07,
+          "virial_difference": 7.950252522981316e-07,
+          "runtime_seconds": 0.14207780399999592
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            24,
+            24,
+            24
+          ],
+          "energy": -0.659196307073614,
+          "energy_abs_error": 8.941234628245809e-07,
+          "force_rms_error": 1.3796052358239208e-07,
+          "virial_difference": 7.3340513195852e-07,
+          "runtime_seconds": 0.01774634100002004
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            32,
+            32,
+            32
+          ],
+          "energy": -0.6591957338700476,
+          "energy_abs_error": 1.4673270292142604e-06,
+          "force_rms_error": 5.891903161498942e-08,
+          "virial_difference": -7.894556584120416e-06,
+          "runtime_seconds": 0.027132439999945746
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            40,
+            40,
+            40
+          ],
+          "energy": -0.6591974870614392,
+          "energy_abs_error": 2.858643624037427e-07,
+          "force_rms_error": 2.4025427475051598e-08,
+          "virial_difference": 1.1509134371090468e-06,
+          "runtime_seconds": 0.021450086999948326
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            48,
+            48,
+            48
+          ],
+          "energy": -0.6591974724268495,
+          "energy_abs_error": 2.712297726414903e-07,
+          "force_rms_error": 1.1531299660872703e-08,
+          "virial_difference": 7.950252522981316e-07,
+          "runtime_seconds": 0.04222734699999364
+        }
+      ],
+      "kmax_sweep": [
+        {
+          "kmax": 2,
+          "energy": -0.6600942219116284,
+          "energy_abs_error": 0.0008970207145515552,
+          "force_rms_error": 5.2285949528193484e-05,
+          "runtime_seconds": 0.0007416590000275392
+        },
+        {
+          "kmax": 3,
+          "energy": -0.6592033970347702,
+          "energy_abs_error": 6.1958376933457515e-06,
+          "force_rms_error": 8.945305740195009e-07,
+          "runtime_seconds": 0.0006012919999420774
+        },
+        {
+          "kmax": 4,
+          "energy": -0.6591972234711554,
+          "energy_abs_error": 2.2274078581574486e-08,
+          "force_rms_error": 6.565972106864133e-09,
+          "runtime_seconds": 0.0011071420000234866
+        },
+        {
+          "kmax": 5,
+          "energy": -0.6591972012373026,
+          "energy_abs_error": 4.02258226728236e-11,
+          "force_rms_error": 1.0891288677419767e-11,
+          "runtime_seconds": 0.0016340529999752107
+        },
+        {
+          "kmax": 7,
+          "energy": -0.6591972011970768,
+          "energy_abs_error": 0.0,
+          "force_rms_error": 2.1417864400189143e-17,
+          "runtime_seconds": 0.004105042999981379
+        },
+        {
+          "kmax": 10,
+          "energy": -0.6591972011970768,
+          "energy_abs_error": 0.0,
+          "force_rms_error": 0.0,
+          "runtime_seconds": 0.05247677299996667
+        }
+      ],
+      "alpha_sweep": [
+        {
+          "alpha": 0.25,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6439278949155361,
+          "energy_abs_error": 0.015269306281540662,
+          "force_rms_error": 0.006549217630913959,
+          "runtime_seconds": 0.0069659830001000955
+        },
+        {
+          "alpha": 0.3,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6557635614544626,
+          "energy_abs_error": 0.003433639742614236,
+          "force_rms_error": 0.00263203971840643,
+          "runtime_seconds": 0.0077291910000667485
+        },
+        {
+          "alpha": 0.35,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6591972011970768,
+          "energy_abs_error": 0.0,
+          "force_rms_error": 0.0,
+          "runtime_seconds": 0.006104734000018652
+        },
+        {
+          "alpha": 0.4,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6597889091694722,
+          "energy_abs_error": 0.0005917079723953833,
+          "force_rms_error": 0.0015753973140953427,
+          "runtime_seconds": 0.00808746199993493
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6596907508550294,
+          "energy_abs_error": 0.0004935496579525633,
+          "force_rms_error": 0.002418953936234318,
+          "runtime_seconds": 0.0068692209999881015
+        }
+      ],
+      "real_cutoff_sweep": [
+        {
+          "alpha": 0.45,
+          "real_cutoff": 2.8,
+          "kmax": 12,
+          "energy": -0.6522417811909599,
+          "runtime_seconds": 0.044376744000032886
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 3.5,
+          "kmax": 12,
+          "energy": -0.6596907508550294,
+          "runtime_seconds": 0.010489781000046605
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 4.2,
+          "kmax": 12,
+          "energy": -0.6596907508550294,
+          "runtime_seconds": 0.011236734000021897
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 4.7,
+          "kmax": 12,
+          "energy": -0.658978219329735,
+          "runtime_seconds": 0.01154551900003753
+        }
+      ]
+    },
+    {
+      "geometry": "triclinic",
+      "box_matrix": [
+        [
+          12.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.7,
+          10.0,
+          0.0
+        ],
+        [
+          0.8,
+          1.1,
+          11.0
+        ]
+      ],
+      "n_particles": 8,
+      "total_charge": 0.0,
+      "minimum_image_radius": 5.030159043211258,
+      "reference": {
+        "method": "direct Ewald",
+        "alpha": 0.35,
+        "real_cutoff": 4.2,
+        "kmax": 10,
+        "energy": -0.6304450556890632,
+        "virial": -0.631193325189081,
+        "runtime_seconds": 0.00844923900001504
+      },
+      "mesh_sweep": [
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            24,
+            24,
+            24
+          ],
+          "energy": -0.6304442923484336,
+          "energy_abs_error": 7.63340629594822e-07,
+          "force_rms_error": 8.92169708636461e-06,
+          "virial_difference": 1.2106156427327264e-06,
+          "runtime_seconds": 0.00456445600002553
+        },
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            32,
+            32,
+            32
+          ],
+          "energy": -0.6304435275398703,
+          "energy_abs_error": 1.5281491928531565e-06,
+          "force_rms_error": 3.5553804584786235e-06,
+          "virial_difference": -7.999489243681879e-06,
+          "runtime_seconds": 0.005297079999991183
+        },
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            40,
+            40,
+            40
+          ],
+          "energy": -0.6304453827249341,
+          "energy_abs_error": 3.2703587093951825e-07,
+          "force_rms_error": 1.8377056510122854e-06,
+          "virial_difference": 1.3001894125785896e-06,
+          "runtime_seconds": 0.052661130999922534
+        },
+        {
+          "method": "ParticleMeshEwald",
+          "mesh": [
+            48,
+            48,
+            48
+          ],
+          "energy": -0.6304453437914516,
+          "energy_abs_error": 2.8810238839049873e-07,
+          "force_rms_error": 8.84540144903871e-07,
+          "virial_difference": 8.222626390885779e-07,
+          "runtime_seconds": 0.02050959200005309
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            24,
+            24,
+            24
+          ],
+          "energy": -0.6304442923484336,
+          "energy_abs_error": 7.63340629594822e-07,
+          "force_rms_error": 1.4945025630148815e-07,
+          "virial_difference": 1.2106156427327264e-06,
+          "runtime_seconds": 0.005354417000035028
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            32,
+            32,
+            32
+          ],
+          "energy": -0.6304435275398703,
+          "energy_abs_error": 1.5281491928531565e-06,
+          "force_rms_error": 5.702500414378604e-08,
+          "virial_difference": -7.999489243681879e-06,
+          "runtime_seconds": 0.009144203000005291
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            40,
+            40,
+            40
+          ],
+          "energy": -0.6304453827249341,
+          "energy_abs_error": 3.2703587093951825e-07,
+          "force_rms_error": 2.4649657819813092e-08,
+          "virial_difference": 1.3001894125785896e-06,
+          "runtime_seconds": 0.0816964979999284
+        },
+        {
+          "method": "ParticleParticleParticleMesh",
+          "mesh": [
+            48,
+            48,
+            48
+          ],
+          "energy": -0.6304453437914516,
+          "energy_abs_error": 2.8810238839049873e-07,
+          "force_rms_error": 1.0962694263502233e-08,
+          "virial_difference": 8.222626390885779e-07,
+          "runtime_seconds": 0.044881024999995134
+        }
+      ],
+      "kmax_sweep": [
+        {
+          "kmax": 2,
+          "energy": -0.6314644458293894,
+          "energy_abs_error": 0.0010193901403262595,
+          "force_rms_error": 7.075017462075514e-05,
+          "runtime_seconds": 0.001031665000027715
+        },
+        {
+          "kmax": 3,
+          "energy": -0.6304517044595008,
+          "energy_abs_error": 6.648770437656104e-06,
+          "force_rms_error": 9.423838165294136e-07,
+          "runtime_seconds": 0.0006940160000112883
+        },
+        {
+          "kmax": 4,
+          "energy": -0.6304450870199287,
+          "energy_abs_error": 3.1330865568612865e-08,
+          "force_rms_error": 8.498953725216613e-09,
+          "runtime_seconds": 0.01596304899999268
+        },
+        {
+          "kmax": 5,
+          "energy": -0.6304450557634826,
+          "energy_abs_error": 7.441947058595133e-11,
+          "force_rms_error": 2.4235832894071823e-11,
+          "runtime_seconds": 0.007948015000010855
+        },
+        {
+          "kmax": 7,
+          "energy": -0.6304450556890633,
+          "energy_abs_error": 1.1102230246251565e-16,
+          "force_rms_error": 1.0445918929052159e-17,
+          "runtime_seconds": 0.008295114000020476
+        },
+        {
+          "kmax": 10,
+          "energy": -0.6304450556890632,
+          "energy_abs_error": 0.0,
+          "force_rms_error": 0.0,
+          "runtime_seconds": 0.00789654100003645
+        }
+      ],
+      "alpha_sweep": [
+        {
+          "alpha": 0.25,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6200666278889513,
+          "energy_abs_error": 0.010378427800111889,
+          "force_rms_error": 0.0074289974458674485,
+          "runtime_seconds": 0.007388527999978578
+        },
+        {
+          "alpha": 0.3,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6290526669116494,
+          "energy_abs_error": 0.0013923887774137667,
+          "force_rms_error": 0.0031053059345733974,
+          "runtime_seconds": 0.006102897999994639
+        },
+        {
+          "alpha": 0.35,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6304450556890632,
+          "energy_abs_error": 0.0,
+          "force_rms_error": 0.0,
+          "runtime_seconds": 0.007218188000024384
+        },
+        {
+          "alpha": 0.4,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6298820588921652,
+          "energy_abs_error": 0.0005629967968979743,
+          "force_rms_error": 0.001990092987151604,
+          "runtime_seconds": 0.00574920100007148
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 4.2,
+          "kmax": 10,
+          "energy": -0.6292129298311322,
+          "energy_abs_error": 0.0012321258579309768,
+          "force_rms_error": 0.0031414021390117905,
+          "runtime_seconds": 0.005774416000008387
+        }
+      ],
+      "real_cutoff_sweep": [
+        {
+          "alpha": 0.45,
+          "real_cutoff": 2.8,
+          "kmax": 12,
+          "energy": -0.627488538677919,
+          "runtime_seconds": 0.010603584000023147
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 3.5,
+          "kmax": 12,
+          "energy": -0.6292129298311321,
+          "runtime_seconds": 0.0745085769999605
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 4.2,
+          "kmax": 12,
+          "energy": -0.6292129298311321,
+          "runtime_seconds": 0.08051533900004415
+        },
+        {
+          "alpha": 0.45,
+          "real_cutoff": 4.7,
+          "kmax": 12,
+          "energy": -0.6286003726983191,
+          "runtime_seconds": 0.03810815999997885
+        }
+      ]
+    }
+  ]
+}

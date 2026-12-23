@@ -1,0 +1,107 @@
+{
+  "benchmark": "mdkit-v1.4.0-ensembles",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "pressure_tensor_configuration": {
+    "n_per_side": [
+      3,
+      4
+    ],
+    "density": 0.2,
+    "temperature": 0.5,
+    "potential": "LennardJones(cutoff=2.5)",
+    "repeats": 3
+  },
+  "pressure_tensor": [
+    {
+      "n_particles": 27,
+      "median_seconds": 0.00702685900000688,
+      "pressure_tensor": [
+        [
+          -0.07407062815620977,
+          0.03927268656451344,
+          0.020507835633022952
+        ],
+        [
+          0.03927268656451344,
+          -0.08484246080664883,
+          0.0174078892500163
+        ],
+        [
+          0.020507835633022952,
+          0.0174078892500163,
+          -0.08211802238315381
+        ]
+      ]
+    },
+    {
+      "n_particles": 64,
+      "median_seconds": 0.016513315999986844,
+      "pressure_tensor": [
+        [
+          -0.1290871993941088,
+          0.029983915074228273,
+          0.011437380907006389
+        ],
+        [
+          0.029983915074228273,
+          -0.1303808651276375,
+          0.01026459690337574
+        ],
+        [
+          0.011437380907006389,
+          0.01026459690337574,
+          -0.11769943571326336
+        ]
+      ]
+    }
+  ],
+  "nph_configuration": {
+    "n_per_side": 3,
+    "density": 0.2,
+    "temperature": 0.5,
+    "potential": "LennardJones(cutoff=2.5)",
+    "piston_mass": 1000.0,
+    "duration": 0.02,
+    "target_pressure": "initial instantaneous pressure"
+  },
+  "nph_timestep_convergence": [
+    {
+      "dt": 0.001,
+      "steps": 20,
+      "physical_duration": 0.02,
+      "runtime_seconds": 0.019182147999913468,
+      "relative_extended_enthalpy_drift": 2.887835327133113e-09,
+      "initial_volume": 134.99999999999991,
+      "final_volume": 134.99999902800656
+    },
+    {
+      "dt": 0.0005,
+      "steps": 40,
+      "physical_duration": 0.02,
+      "runtime_seconds": 0.035331034000023465,
+      "relative_extended_enthalpy_drift": 7.22043219099167e-10,
+      "initial_volume": 134.99999999999991,
+      "final_volume": 134.99999903082178
+    },
+    {
+      "dt": 0.00025,
+      "steps": 80,
+      "physical_duration": 0.02,
+      "runtime_seconds": 0.0699620950000508,
+      "relative_extended_enthalpy_drift": 1.8056369938269309e-10,
+      "initial_volume": 134.99999999999991,
+      "final_volume": 134.99999903152548
+    },
+    {
+      "dt": 0.000125,
+      "steps": 160,
+      "physical_duration": 0.02,
+      "runtime_seconds": 0.14432308999994348,
+      "relative_extended_enthalpy_drift": 4.513979842988833e-11,
+      "initial_volume": 134.99999999999991,
+      "final_volume": 134.99999903170152
+    }
+  ]
+}

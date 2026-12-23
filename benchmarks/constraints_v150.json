@@ -1,0 +1,39 @@
+{
+  "benchmark": "mdkit-v1.5.0-shake-rattle-convergence",
+  "system": "two-particle rigid rotor in 2D with unequal masses",
+  "duration": 0.2,
+  "results": [
+    {
+      "dt": 0.004,
+      "duration": 0.2,
+      "steps": 50,
+      "relative_energy_drift": 4.266120603186457e-05,
+      "final_distance_error": 4.440892098500626e-16,
+      "final_radial_velocity_residual": 5.8062620148910436e-18
+    },
+    {
+      "dt": 0.002,
+      "duration": 0.2,
+      "steps": 100,
+      "relative_energy_drift": 2.1331968087096028e-05,
+      "final_distance_error": 5.10702591327572e-14,
+      "final_radial_velocity_residual": 4.033984394535609e-18
+    },
+    {
+      "dt": 0.001,
+      "duration": 0.2,
+      "steps": 200,
+      "relative_energy_drift": 1.0666325344840797e-05,
+      "final_distance_error": 3.1086244689504383e-15,
+      "final_radial_velocity_residual": 4.593452235792052e-18
+    },
+    {
+      "dt": 0.0005,
+      "duration": 0.2,
+      "steps": 400,
+      "relative_energy_drift": 5.333248002427348e-06,
+      "final_distance_error": 4.440892098500626e-16,
+      "final_radial_velocity_residual": 4.075356726472487e-18
+    }
+  ]
+}
